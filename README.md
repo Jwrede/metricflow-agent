@@ -187,7 +187,7 @@ python -m venv .venv && . .venv/bin/activate
 pip install -e .[dev] -c ci-constraints.txt
 export DBT_PROFILES_DIR=warehouse MFA_PGPORT=5432
 dbt build --project-dir warehouse            # seeds, marts, time spine, data tests
-(cd warehouse && mf validate-configs)        # semantic layer against the warehouse
+(cd warehouse && DBT_PROFILES_DIR=. mf validate-configs)   # semantic layer against the warehouse
 metricflow-agent setup                       # agent role with column grants, audit log
 MFA_TEST_DB=1 pytest                         # 40 tests
 ```

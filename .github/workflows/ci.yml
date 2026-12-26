@@ -40,6 +40,8 @@ jobs:
         run: dbt build --project-dir warehouse
       - name: MetricFlow validates the semantic layer against the warehouse
         working-directory: warehouse
+        env:
+          DBT_PROFILES_DIR: "."
         run: mf validate-configs
       - name: agent role (column grants) and audit log
         run: metricflow-agent setup
