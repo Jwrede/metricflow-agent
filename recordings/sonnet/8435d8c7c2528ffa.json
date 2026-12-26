@@ -1,0 +1,17 @@
+{
+ "model": "sonnet",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT p.category, SUM(l.net_amount) AS product_revenue\nFROM marts.fct_order_lines AS l\nJOIN marts.dim_products AS p ON p.product_id = l.product_id\nWHERE l.order_status = 'completed'\nGROUP BY p.category\nORDER BY product_revenue DESC",
+  "explanation": "This ranks categories by product_revenue, the net revenue after discounts (excluding shipping) of order lines on completed orders, in EUR. It covers all data from 2024-01-01 to 2025-12-31, highest first."
+ },
+ "cost_usd": 0.017004,
+ "duration_ms": 2058,
+ "wall_ms": 3163,
+ "attempts": 1,
+ "key": "8435d8c7c2528ffa"
+}

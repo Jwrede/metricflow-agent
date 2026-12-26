@@ -1,0 +1,21 @@
+{
+ "model": "sonnet",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "output": {
+  "covered": false,
+  "metrics": [],
+  "group_by": [],
+  "filters": [],
+  "order_by": [],
+  "limit": null,
+  "explanation": "I can't answer this from the semantic layer. It has no metric for marketing spend or any other marketing cost, and no marketing channel field. The available metrics cover orders, revenue, discounts, margins, returns, payments, customers and products. I haven't substituted something like discount amount, because that isn't marketing spend. To answer this, marketing cost data with a channel, date and amount would need to be added as a governed metric."
+ },
+ "cost_usd": 0.003571,
+ "duration_ms": 2871,
+ "wall_ms": 3853,
+ "attempts": 1,
+ "key": "56b84f58e86807c8"
+}

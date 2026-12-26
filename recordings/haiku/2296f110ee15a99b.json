@@ -1,0 +1,41 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "covered": true,
+  "metrics": [
+   "revenue"
+  ],
+  "group_by": [
+   "metric_time__month"
+  ],
+  "filters": [
+   {
+    "field": "metric_time",
+    "op": ">=",
+    "value": "2025-01-01"
+   },
+   {
+    "field": "metric_time",
+    "op": "<=",
+    "value": "2025-12-31"
+   }
+  ],
+  "order_by": [
+   {
+    "field": "metric_time__month",
+    "desc": false
+   }
+  ],
+  "limit": null,
+  "explanation": "Revenue (net revenue in EUR of completed orders) grouped by calendar month, filtered to 2025-01-01 through 2025-12-31, ordered by month ascending for calendar order."
+ },
+ "cost_usd": 0.00064287,
+ "duration_ms": 1675,
+ "wall_ms": 2812,
+ "attempts": 1,
+ "key": "2296f110ee15a99b"
+}

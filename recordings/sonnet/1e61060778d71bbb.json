@@ -1,0 +1,17 @@
+{
+ "model": "sonnet",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT p.category, SUM(l.quantity) AS units_sold\nFROM marts.fct_order_lines AS l\nJOIN marts.dim_products AS p ON p.product_id = l.product_id\nWHERE l.order_status = 'completed'\n  AND l.order_date >= DATE '2025-01-01'\n  AND l.order_date < DATE '2026-01-01'\nGROUP BY p.category\nORDER BY units_sold DESC",
+  "explanation": "Units sold are the quantities on lines of completed orders, so cancelled, returned and open orders are excluded. The query totals them per product category for orders dated in 2025, largest first."
+ },
+ "cost_usd": 0.0034825,
+ "duration_ms": 2296,
+ "wall_ms": 3195,
+ "attempts": 1,
+ "key": "1e61060778d71bbb"
+}

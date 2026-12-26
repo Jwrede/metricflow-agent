@@ -1,0 +1,17 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT status, COUNT(*) AS orders_placed FROM marts.fct_orders WHERE order_date >= DATE '2025-01-01' AND order_date < DATE '2026-01-01' GROUP BY status ORDER BY status;",
+  "explanation": "Counts orders placed in 2025 (order_date between 2025-01-01 and 2025-12-31) from marts.fct_orders, grouped by status (completed, cancelled, returned, open). This follows the 'orders' KPI definition (orders placed, any status). The query has not been executed."
+ },
+ "cost_usd": 0.00027128000000000005,
+ "duration_ms": 2340,
+ "wall_ms": 3305,
+ "attempts": 1,
+ "key": "89c2d6929627d8b1"
+}

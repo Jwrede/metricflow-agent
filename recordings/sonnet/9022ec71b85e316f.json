@@ -1,0 +1,30 @@
+{
+ "model": "sonnet",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "output": {
+  "covered": true,
+  "metrics": [
+   "product_revenue"
+  ],
+  "group_by": [
+   "product__category"
+  ],
+  "filters": [],
+  "order_by": [
+   {
+    "field": "product_revenue",
+    "desc": true
+   }
+  ],
+  "limit": null,
+  "explanation": "This ranks product categories by net revenue from completed orders, highest first. It uses product_revenue, the order-line revenue measure for product categories, which equals revenue in total. No date filter is applied, so it covers all the data (2024-01-01 to 2025-12-31)."
+ },
+ "cost_usd": 0.0033713,
+ "duration_ms": 2471,
+ "wall_ms": 3496,
+ "attempts": 1,
+ "key": "9022ec71b85e316f"
+}

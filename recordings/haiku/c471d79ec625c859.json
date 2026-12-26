@@ -1,0 +1,17 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT\n  EXTRACT(YEAR FROM order_date)::int AS order_year,\n  COUNT(*) FILTER (WHERE status = 'returned')::numeric\n    / NULLIF(COUNT(*) FILTER (WHERE status IN ('completed', 'returned')), 0) AS return_rate\nFROM marts.fct_orders\nGROUP BY EXTRACT(YEAR FROM order_date)\nORDER BY order_year;",
+  "explanation": "Return rate per year is returned orders divided by (completed + returned orders), as a fraction. Cancelled and open orders are excluded from the denominator. Orders are grouped by the calendar year of order_date, which matches the fiscal year. The query uses marts.fct_orders, where status is 'returned' or 'completed'."
+ },
+ "cost_usd": 0.00044171,
+ "duration_ms": 3551,
+ "wall_ms": 4541,
+ "attempts": 1,
+ "key": "c471d79ec625c859"
+}

@@ -1,0 +1,17 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": false,
+  "sql": null,
+  "explanation": "The warehouse has no web shop visitor or session data. The available tables (marts.dim_customers, dim_products, dim_sales_reps, fct_order_lines, fct_orders, fct_payments) only cover customers, products, sales reps, orders and payments, and no KPI in the glossary counts visitors or traffic. A conversion rate needs visitor counts as the denominator, so it cannot be calculated. The closest available measure is the number of customers who placed orders, which is not the same as web shop conversion. A web analytics source with visitor or session counts would be needed."
+ },
+ "cost_usd": 0.0008869100000000001,
+ "duration_ms": 2042,
+ "wall_ms": 2898,
+ "attempts": 1,
+ "key": "8174e75eba578770"
+}

@@ -1,0 +1,17 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT r.region, SUM(o.net_revenue) AS revenue_eur FROM marts.fct_orders o JOIN marts.dim_sales_reps r ON r.sales_rep_id = o.sales_rep_id WHERE o.is_revenue GROUP BY r.region ORDER BY revenue_eur DESC",
+  "explanation": "Revenue is the net_revenue of completed orders (is_revenue = true), summed over the whole period. Each order is attributed to its sales region through the sales rep responsible for it (fct_orders.sales_rep_id joined to dim_sales_reps.region). The result is one row per region, ordered from highest to lowest revenue in EUR. Orders whose sales_rep_id has no match in dim_sales_reps would be dropped by the inner join; if such orders exist, they would not appear in any region."
+ },
+ "cost_usd": 0.0010754100000000002,
+ "duration_ms": 3304,
+ "wall_ms": 4300,
+ "attempts": 1,
+ "key": "042b025b1a349952"
+}

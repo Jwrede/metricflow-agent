@@ -1,0 +1,17 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT\n  (SELECT COUNT(*) FROM marts.fct_order_lines WHERE order_status = 'completed')::numeric\n  / NULLIF((SELECT COUNT(*) FROM marts.fct_orders WHERE is_revenue), 0) AS avg_lines_per_completed_order",
+  "explanation": "Counts order lines belonging to completed orders (order_status = 'completed' in fct_order_lines) and divides by the number of completed orders in fct_orders (is_revenue = true), over the full 2024-2025 period. Using fct_orders for the denominator ensures completed orders with no lines are still counted. The result is an average, not a rate, so no percentage conversion applies."
+ },
+ "cost_usd": 0.0010103100000000002,
+ "duration_ms": 2978,
+ "wall_ms": 4033,
+ "attempts": 1,
+ "key": "170d84c711d0651c"
+}

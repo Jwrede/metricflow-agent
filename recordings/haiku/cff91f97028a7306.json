@@ -1,0 +1,42 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "covered": true,
+  "metrics": [
+   "revenue_yoy_growth"
+  ],
+  "group_by": [
+   "metric_time__year",
+   "sales_rep__region"
+  ],
+  "filters": [
+   {
+    "field": "metric_time",
+    "op": ">=",
+    "value": "2025-01-01"
+   },
+   {
+    "field": "metric_time",
+    "op": "<=",
+    "value": "2025-12-31"
+   }
+  ],
+  "order_by": [
+   {
+    "field": "sales_rep__region",
+    "desc": false
+   }
+  ],
+  "limit": null,
+  "explanation": "revenue_yoy_growth is a derived metric that compares revenue with the same period one year earlier. It requires a group by on metric_time, so I grouped by metric_time__year, restricted to calendar 2025, and split the result by sales_rep__region, which is a supported group-by field for revenue. The result is one growth fraction per sales region for 2025. The semantic layer handles the prior-year (2024) base internally. Growth is returned as a fraction (for example 0.12 = 12 percent)."
+ },
+ "cost_usd": 0.00042018000000000003,
+ "duration_ms": 3587,
+ "wall_ms": 4515,
+ "attempts": 1,
+ "key": "cff91f97028a7306"
+}

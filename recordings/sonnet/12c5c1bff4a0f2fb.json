@@ -1,0 +1,42 @@
+{
+ "model": "sonnet",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "output": {
+  "covered": true,
+  "metrics": [
+   "revenue_yoy_growth"
+  ],
+  "group_by": [
+   "metric_time__year",
+   "sales_rep__region"
+  ],
+  "filters": [
+   {
+    "field": "metric_time",
+    "op": ">=",
+    "value": "2025-01-01"
+   },
+   {
+    "field": "metric_time",
+    "op": "<=",
+    "value": "2025-12-31"
+   }
+  ],
+  "order_by": [
+   {
+    "field": "revenue_yoy_growth",
+    "desc": true
+   }
+  ],
+  "limit": null,
+  "explanation": "This returns 2025 net revenue growth compared with 2024 for each sales rep region, highest first. Revenue counts completed orders only, after discount and without shipping. Growth is a fraction, so 0.10 means 10%."
+ },
+ "cost_usd": 0.0053416,
+ "duration_ms": 3389,
+ "wall_ms": 4350,
+ "attempts": 1,
+ "key": "12c5c1bff4a0f2fb"
+}

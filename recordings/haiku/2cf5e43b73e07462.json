@@ -1,0 +1,17 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT COUNT(DISTINCT c.customer_id) AS customers_without_completed_order FROM marts.dim_customers AS c WHERE c.lifetime_orders = 0;",
+  "explanation": "marts.dim_customers has lifetime_orders, which counts completed orders only. Customers with lifetime_orders = 0 have never placed a completed order. The query counts their distinct customer_id values. The result is a single count."
+ },
+ "cost_usd": 0.00028625,
+ "duration_ms": 2471,
+ "wall_ms": 3388,
+ "attempts": 1,
+ "key": "2cf5e43b73e07462"
+}

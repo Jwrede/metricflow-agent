@@ -1,0 +1,21 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "covered": false,
+  "metrics": [],
+  "group_by": [],
+  "filters": [],
+  "order_by": [],
+  "limit": null,
+  "explanation": "The catalog has no metric that counts customers with zero completed orders. active_customers counts customers with at least one completed order, which is the complement of the answer, but the catalog has no total customer count to subtract it from. new_customers counts accounts created in a period, not all accounts, so new_customers minus active_customers would be an approximation and would miss accounts created before the data window. Grouping by customer with completed_orders cannot return customers who have no matching orders, so it does not answer the question either. To answer this, the catalog needs a metric for total customer accounts (for example, a count of all customer records), or a metric for customers with no completed orders."
+ },
+ "cost_usd": 0.00044457000000000003,
+ "duration_ms": 4302,
+ "wall_ms": 5267,
+ "attempts": 1,
+ "key": "a7346990289f80f9"
+}

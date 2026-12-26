@@ -1,0 +1,17 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT p.category AS product_category,\n       (SUM(l.net_amount) - SUM(l.cogs)) / NULLIF(SUM(l.net_amount), 0) AS product_gross_margin_pct\nFROM marts.fct_order_lines AS l\nJOIN marts.dim_products AS p\n  ON p.product_id = l.product_id\nWHERE l.order_status = 'completed'\nGROUP BY p.category\nORDER BY p.category",
+  "explanation": "Gross margin rate per product category is product_gross_margin_pct = product_gross_margin / product_revenue. product_revenue is the sum of net_amount on order lines of completed orders, and product_cogs is the sum of cogs on the same lines. The query filters fct_order_lines to order_status = 'completed', joins dim_products for the category, and groups by category over the whole period (2024-01-01 to 2025-12-31). NULLIF guards against division by zero. The result is a fraction (0.25 = 25 percent)."
+ },
+ "cost_usd": 0.0005443000000000001,
+ "duration_ms": 4385,
+ "wall_ms": 5427,
+ "attempts": 1,
+ "key": "bfa3122d2e93e33d"
+}

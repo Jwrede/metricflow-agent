@@ -1,0 +1,46 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "covered": true,
+  "metrics": [
+   "product_revenue"
+  ],
+  "group_by": [
+   "product__category",
+   "product__product_name"
+  ],
+  "filters": [
+   {
+    "field": "metric_time",
+    "op": ">=",
+    "value": "2025-01-01"
+   },
+   {
+    "field": "metric_time",
+    "op": "<=",
+    "value": "2025-12-31"
+   }
+  ],
+  "order_by": [
+   {
+    "field": "product__category",
+    "desc": false
+   },
+   {
+    "field": "product_revenue",
+    "desc": true
+   }
+  ],
+  "limit": null,
+  "explanation": "product_revenue measures net revenue of order lines of completed orders by product, so it is the right metric for revenue by product. I grouped by product category and product name, filtered metric_time to calendar 2025, and sorted by category with highest product revenue first. The top row in each category is the highest-revenue product for that category in 2025. No window function is available, so the per-category maximum is read from the sorted result rather than returned directly. Results are not limited so every category is covered."
+ },
+ "cost_usd": 0.0003327,
+ "duration_ms": 2995,
+ "wall_ms": 3867,
+ "attempts": 1,
+ "key": "9ca3187621934df6"
+}

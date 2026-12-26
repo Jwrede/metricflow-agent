@@ -1,0 +1,17 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT percentile_cont(0.5) WITHIN GROUP (ORDER BY o.net_revenue) AS median_order_value_eur FROM marts.fct_orders AS o WHERE o.is_revenue AND o.order_date >= DATE '2025-01-01' AND o.order_date < DATE '2026-01-01'",
+  "explanation": "The median is taken over the net revenue of each completed order placed in 2025 (is_revenue = true, which means status = 'completed'). Net revenue is after discount and excludes shipping, matching the revenue definition. percentile_cont(0.5) returns the median, interpolating between the two middle values when the count is even."
+ },
+ "cost_usd": 0.00031428,
+ "duration_ms": 2669,
+ "wall_ms": 3620,
+ "attempts": 1,
+ "key": "892dfadf43e7516c"
+}

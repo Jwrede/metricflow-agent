@@ -1,0 +1,17 @@
+{
+ "model": "sonnet",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT r.region, SUM(o.gross_margin) AS gross_margin_eur\nFROM marts.fct_orders AS o\nJOIN marts.dim_sales_reps AS r ON r.sales_rep_id = o.sales_rep_id\nWHERE o.is_revenue\n  AND o.order_date >= DATE '2025-01-01'\n  AND o.order_date < DATE '2026-01-01'\nGROUP BY r.region\nORDER BY gross_margin_eur DESC",
+  "explanation": "Gross margin in EUR (net revenue minus cost of goods sold) of completed orders placed in 2025, grouped by the region of the sales rep on each order. Cancelled, returned and open orders are excluded, and shipping fees are not included. Regions are sorted from highest to lowest margin."
+ },
+ "cost_usd": 0.01828,
+ "duration_ms": 2768,
+ "wall_ms": 3675,
+ "attempts": 1,
+ "key": "fc1c55c2d3ee029b"
+}

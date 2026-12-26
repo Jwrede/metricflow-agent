@@ -1,0 +1,41 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "covered": true,
+  "metrics": [
+   "orders"
+  ],
+  "group_by": [
+   "order__status"
+  ],
+  "filters": [
+   {
+    "field": "metric_time",
+    "op": ">=",
+    "value": "2025-01-01"
+   },
+   {
+    "field": "metric_time",
+    "op": "<=",
+    "value": "2025-12-31"
+   }
+  ],
+  "order_by": [
+   {
+    "field": "orders",
+    "desc": true
+   }
+  ],
+  "limit": null,
+  "explanation": "The orders metric counts orders placed, any status. Filtering metric_time to 2025-01-01 through 2025-12-31 limits it to 2025, and grouping by order__status gives the count per status. No limit is needed since statuses are few."
+ },
+ "cost_usd": 0.00080097,
+ "duration_ms": 3312,
+ "wall_ms": 4265,
+ "attempts": 1,
+ "key": "78f03f874934aa4c"
+}

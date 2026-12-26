@@ -1,0 +1,18 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT EXTRACT(YEAR FROM c.created_at)::int AS year, COUNT(c.customer_id) AS new_customers FROM marts.dim_customers AS c GROUP BY 1 ORDER BY 1",
+  "explanation": "Per the KPI glossary, new_customers is the number of customer accounts created in the period, using created_at as metric_time, whether or not they ordered. The query counts dim_customers rows (one per customer account, primary key customer_id) grouped by the calendar year of created_at. Fiscal year equals calendar year, so no adjustment is needed. The data covers 2024 to 2025, so the result should show one row per year for those years.",
+  "sql_note": "unused"
+ },
+ "cost_usd": 0.00029574,
+ "duration_ms": 2461,
+ "wall_ms": 3368,
+ "attempts": 1,
+ "key": "8703181330e66327"
+}

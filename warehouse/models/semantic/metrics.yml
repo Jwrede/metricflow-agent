@@ -1,0 +1,245 @@
+version: 2
+
+# Governed KPI definitions. The descriptions are the KPI glossary: both agent paths receive them
+# (the SQL path as text next to the dbt docs, the metrics path as the metric catalog).
+
+metrics:
+  - name: revenue
+    label: Revenue
+    description: Net revenue in EUR of completed orders (after discount, without shipping). Cancelled, returned and open orders are not revenue. Order level; for revenue by product or product category use product_revenue.
+    type: simple
+    type_params:
+      measure: net_revenue
+    filter: "{{ Dimension('order__is_revenue') }} = true"
+
+  - name: orders
+    label: Orders
+    description: Number of orders placed, any status.
+    type: simple
+    type_params:
+      measure: order_count
+
+  - name: completed_orders
+    label: Completed orders
+    description: Number of completed orders.
+    type: simple
+    type_params:
+      measure: order_count
+    filter: "{{ Dimension('order__status') }} = 'completed'"
+
+  - name: cancelled_orders
+    label: Cancelled orders
+    description: Number of cancelled orders.
+    type: simple
+    type_params:
+      measure: order_count
+    filter: "{{ Dimension('order__status') }} = 'cancelled'"
+
+  - name: returned_orders
+    label: Returned orders
+    description: Number of returned orders.
+    type: simple
+    type_params:
+      measure: order_count
+    filter: "{{ Dimension('order__status') }} = 'returned'"
+
+  - name: aov
+    label: Average order value
+    description: Average order value (AOV) in EUR = revenue / completed_orders.
+    type: ratio
+    type_params:
+      numerator: revenue
+      denominator: completed_orders
+
+  - name: gross_margin
+    label: Gross margin
+    description: Gross margin in EUR of completed orders = net revenue - cost of goods sold.
+    type: simple
+    type_params:
+      measure: gross_margin
+    filter: "{{ Dimension('order__is_revenue') }} = true"
+
+  - name: gross_margin_pct
+    label: Gross margin rate
+    description: gross_margin / revenue, as a fraction (0.25 = 25 percent).
+    type: ratio
+    type_params:
+      numerator: gross_margin
+      denominator: revenue
+
+  - name: discount_rate
+    label: Discount rate
+    description: Discount granted / gross amount before discount, completed orders only, as a fraction.
+    type: ratio
+    type_params:
+      numerator:
+        name: discount_amount
+        filter: "{{ Dimension('order__is_revenue') }} = true"
+      denominator:
+        name: gross_amount
+        filter: "{{ Dimension('order__is_revenue') }} = true"
+
+  - name: discount_amount
+    label: Discount amount (all orders)
+    description: Discount amount in EUR on all orders, any status. Helper for discount_rate.
+    type: simple
+    type_params:
+      measure: discount_amount
+
+  - name: gross_amount
+    label: Gross amount (all orders)
+    description: Quantity times list price in EUR on all orders, any status. Helper for discount_rate.
+    type: simple
+    type_params:
+      measure: gross_amount
+
+  - name: return_rate
+    label: Return rate
+    description: Returned orders / (completed orders + returned orders), as a fraction. Cancelled and open orders are excluded.
+    type: derived
+    type_params:
+      expr: returned_orders * 1.0 / (completed_orders + returned_orders)
+      metrics:
+        - name: returned_orders
+        - name: completed_orders
+
+  - name: cancellation_rate
+    label: Cancellation rate
+    description: Cancelled orders / all orders placed, as a fraction.
+    type: ratio
+    type_params:
+      numerator: cancelled_orders
+      denominator: orders
+
+  - name: active_customers
+    label: Active customers
+    description: Number of distinct customers with at least one completed order in the period.
+    type: simple
+    type_params:
+      measure: ordering_customers
+    filter: "{{ Dimension('order__is_revenue') }} = true"
+
+  - name: revenue_per_active_customer
+    label: Revenue per active customer
+    description: revenue / active_customers in EUR.
+    type: ratio
+    type_params:
+      numerator: revenue
+      denominator: active_customers
+
+  - name: revenue_prior_year
+    label: Revenue prior year
+    description: Revenue of the same period one year earlier. Needs a group by on metric_time.
+    type: derived
+    type_params:
+      expr: revenue_py
+      metrics:
+        - name: revenue
+          offset_window: 1 year
+          alias: revenue_py
+
+  - name: revenue_yoy_growth
+    label: Revenue growth year over year
+    description: (revenue - revenue one year earlier) / revenue one year earlier, as a fraction. Needs a group by on metric_time (year, quarter or month); the first year of data has no prior year.
+    type: derived
+    type_params:
+      expr: (revenue - revenue_py) / revenue_py
+      metrics:
+        - name: revenue
+        - name: revenue
+          offset_window: 1 year
+          alias: revenue_py
+
+  - name: revenue_ytd
+    label: Revenue year to date
+    description: Cumulative revenue from 1 January of the same year up to and including the period. Use with metric_time__month or metric_time__day.
+    type: cumulative
+    # The filter sits on the metric: a filter on the measure input of this cumulative metric was
+    # silently dropped by MetricFlow 0.214 (all orders summed); found by tests/test_semantic.py.
+    filter: "{{ Dimension('order__is_revenue') }} = true"
+    type_params:
+      measure:
+        name: net_revenue
+      cumulative_type_params:
+        grain_to_date: year
+        period_agg: last
+
+  - name: product_revenue
+    label: Product revenue
+    description: Net revenue in EUR of order lines of completed orders. Use for revenue by product, product category or discount level; equals revenue in total.
+    type: simple
+    type_params:
+      measure: line_net_amount
+    filter: "{{ Dimension('order_line__order_status') }} = 'completed'"
+
+  - name: units_sold
+    label: Units sold
+    description: Quantity of units on lines of completed orders.
+    type: simple
+    type_params:
+      measure: units
+    filter: "{{ Dimension('order_line__order_status') }} = 'completed'"
+
+  - name: product_cogs
+    label: Product cost of goods sold
+    description: Cost of goods sold in EUR on lines of completed orders.
+    type: simple
+    type_params:
+      measure: line_cogs
+    filter: "{{ Dimension('order_line__order_status') }} = 'completed'"
+
+  - name: product_gross_margin
+    label: Product gross margin
+    description: product_revenue - product_cogs in EUR. Use for margin by product or product category.
+    type: derived
+    type_params:
+      expr: product_revenue - product_cogs
+      metrics:
+        - name: product_revenue
+        - name: product_cogs
+
+  - name: payments_received
+    label: Payments received
+    description: Sum of incoming payments in EUR including shipping, by payment date (metric_time = paid_at).
+    type: simple
+    type_params:
+      measure: payment_amount
+
+  - name: payment_count
+    label: Payments
+    description: Number of incoming payments.
+    type: simple
+    type_params:
+      measure: payment_count
+
+  - name: avg_days_to_pay
+    label: Average days to pay
+    description: Average number of days between order date and payment date, over payments (metric_time = paid_at).
+    type: ratio
+    type_params:
+      numerator: days_to_pay_sum
+      denominator: payment_count
+
+  - name: days_to_pay_sum
+    label: Days to pay (sum)
+    description: Helper for avg_days_to_pay.
+    type: simple
+    type_params:
+      measure: days_to_pay_sum
+
+  - name: new_customers
+    label: New customer accounts
+    description: Number of customer accounts created in the period (metric_time = created_at), whether or not they ordered.
+    type: simple
+    type_params:
+      measure: customer_accounts
+
+  - name: product_gross_margin_pct
+    label: Product gross margin rate
+    description: product_gross_margin / product_revenue, as a fraction. Use for margin rate by product or product category.
+    type: derived
+    type_params:
+      expr: product_gross_margin / product_revenue
+      metrics:
+        - name: product_gross_margin
+        - name: product_revenue

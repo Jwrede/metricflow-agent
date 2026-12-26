@@ -1,0 +1,17 @@
+{
+ "model": "sonnet",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT o.order_month AS month, SUM(SUM(o.net_revenue)) OVER (ORDER BY o.order_month) AS revenue_ytd FROM marts.fct_orders AS o WHERE o.is_revenue AND o.order_date >= DATE '2025-01-01' AND o.order_date < DATE '2026-01-01' GROUP BY o.order_month ORDER BY o.order_month",
+  "explanation": "Year-to-date revenue for each month of 2025: net revenue of completed orders (after discounts, without shipping), accumulated from 1 January through the end of that month, in EUR. Each month is shown by its first day, in calendar order."
+ },
+ "cost_usd": 0.018272,
+ "duration_ms": 3032,
+ "wall_ms": 4036,
+ "attempts": 1,
+ "key": "5e105c797f3b521e"
+}

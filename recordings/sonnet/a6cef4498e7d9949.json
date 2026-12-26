@@ -1,0 +1,21 @@
+{
+ "model": "sonnet",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "output": {
+  "covered": false,
+  "metrics": [],
+  "group_by": [],
+  "filters": [],
+  "order_by": [],
+  "limit": null,
+  "explanation": "The catalog has no metric for lost or churned customers, meaning those with a completed order in 2024 but none in 2025. active_customers counts customers with a completed order within a period, but a single query can't exclude those who also ordered in 2025.\n\nYou could get the number outside this query in either of two ways:\n- Run active_customers twice, once for 2024-01-01 to 2025-12-31 combined and once for 2025 only. The first minus the second is the number you want.\n- List completed_orders by customer and year, then count the customers that appear in 2024 but not in 2025.\n\nTo answer this directly, the semantic layer would need a governed churned or lost customers metric."
+ },
+ "cost_usd": 0.015128599999999999,
+ "duration_ms": 4389,
+ "wall_ms": 5472,
+ "attempts": 1,
+ "key": "a6cef4498e7d9949"
+}

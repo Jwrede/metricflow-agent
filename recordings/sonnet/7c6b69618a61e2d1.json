@@ -1,0 +1,21 @@
+{
+ "model": "sonnet",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "output": {
+  "covered": false,
+  "metrics": [],
+  "group_by": [],
+  "filters": [],
+  "order_by": [],
+  "limit": null,
+  "explanation": "The catalog has no metric for the median order value. The closest one, aov, is the mean (revenue / completed_orders), which a few very large orders can pull well away from the median, so I haven't used it as a substitute.\n\nTo answer this, a median order value metric would need to be added to the semantic layer: the median of net revenue per completed order.\n\nI can instead give you either of these:\n- The average order value for completed orders in 2025, clearly labelled as an average.\n- Revenue for each completed order in 2025 (revenue grouped by order), so you can calculate the median yourself in a spreadsheet or similar tool."
+ },
+ "cost_usd": 0.0057408,
+ "duration_ms": 4049,
+ "wall_ms": 5077,
+ "attempts": 1,
+ "key": "7c6b69618a61e2d1"
+}

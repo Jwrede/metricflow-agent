@@ -1,0 +1,17 @@
+{
+ "model": "sonnet",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT date_trunc('quarter', o.order_date)::date AS quarter_start, COUNT(*) FILTER (WHERE o.status = 'cancelled')::numeric / COUNT(*) AS cancellation_rate FROM marts.fct_orders AS o WHERE o.order_date >= DATE '2025-01-01' AND o.order_date < DATE '2026-01-01' GROUP BY date_trunc('quarter', o.order_date)::date ORDER BY quarter_start",
+  "explanation": "The cancellation rate is cancelled orders divided by all orders placed (any status), returned as a fraction. Orders are grouped by the quarter of their order date in 2025 and listed in calendar order, with each quarter shown by its first day."
+ },
+ "cost_usd": 0.0038334000000000003,
+ "duration_ms": 2439,
+ "wall_ms": 3377,
+ "attempts": 1,
+ "key": "8e9c12c793714cff"
+}

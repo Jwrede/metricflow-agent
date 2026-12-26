@@ -1,0 +1,17 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT r.region, COUNT(o.order_id) AS completed_orders FROM marts.fct_orders o JOIN marts.dim_sales_reps r ON r.sales_rep_id = o.sales_rep_id WHERE o.status = 'completed' AND o.order_date >= DATE '2024-01-01' AND o.order_date < DATE '2025-01-01' GROUP BY r.region ORDER BY r.region;",
+  "explanation": "Counts completed orders (status = 'completed', equivalent to is_revenue = true) placed in 2024, grouped by the sales rep's region. The order is joined to dim_sales_reps via sales_rep_id, since region lives on the sales rep, not the order. Orders without a matching sales rep would be excluded by the inner join."
+ },
+ "cost_usd": 0.00037779,
+ "duration_ms": 3023,
+ "wall_ms": 4027,
+ "attempts": 1,
+ "key": "71b9e201398b8610"
+}

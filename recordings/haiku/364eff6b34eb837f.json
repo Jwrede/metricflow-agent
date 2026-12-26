@@ -1,0 +1,17 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT ROUND(SUM(net_revenue)::numeric / NULLIF(COUNT(*), 0), 2) AS aov_eur FROM marts.fct_orders WHERE is_revenue AND order_date >= DATE '2025-01-01' AND order_date < DATE '2026-01-01'",
+  "explanation": "AOV is net revenue of completed orders divided by the number of completed orders. Both are restricted to 2025 order dates and to is_revenue = true (status completed), so cancelled, returned and open orders are excluded. Shipping fees are not part of net_revenue. The result is one row with the AOV in EUR, rounded to 2 decimals."
+ },
+ "cost_usd": 0.00035023,
+ "duration_ms": 3104,
+ "wall_ms": 4143,
+ "attempts": 1,
+ "key": "364eff6b34eb837f"
+}

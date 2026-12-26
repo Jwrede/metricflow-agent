@@ -1,0 +1,21 @@
+{
+ "model": "sonnet",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "output": {
+  "covered": false,
+  "metrics": [],
+  "group_by": [],
+  "filters": [],
+  "order_by": [],
+  "limit": null,
+  "explanation": "The catalog has no metric that counts customers without a completed order. active_customers counts only customers with at least one completed order, and new_customers counts all accounts created in a period, whether or not they ordered. Grouping order metrics by customer can't reliably list customers who have no orders at all.\n\nAnswering this needs a governed metric such as \"customers without a completed order\": all customer accounts that have no completed order. As a related check, you could ask for new_customers and active_customers over all data and compare them yourself. That difference is only valid if every account has a creation date within the period queried (accounts created before 2024 might be missed), so I haven't presented it as the answer."
+ },
+ "cost_usd": 0.015046599999999999,
+ "duration_ms": 4294,
+ "wall_ms": 5223,
+ "attempts": 1,
+ "key": "7afc239f0e0f2434"
+}

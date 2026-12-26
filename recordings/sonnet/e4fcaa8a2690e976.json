@@ -1,0 +1,17 @@
+{
+ "model": "sonnet",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT EXTRACT(YEAR FROM o.order_date)::int AS order_year, SUM(o.gross_margin) / NULLIF(SUM(o.net_revenue), 0) AS gross_margin_pct FROM marts.fct_orders AS o WHERE o.is_revenue GROUP BY 1 ORDER BY 1",
+  "explanation": "Gross margin rate (gross_margin_pct) per calendar year of the order date: gross margin divided by net revenue, counting completed orders only. It is returned as a fraction, so 0.25 means 25 percent."
+ },
+ "cost_usd": 0.0035722,
+ "duration_ms": 2394,
+ "wall_ms": 3454,
+ "attempts": 1,
+ "key": "e4fcaa8a2690e976"
+}

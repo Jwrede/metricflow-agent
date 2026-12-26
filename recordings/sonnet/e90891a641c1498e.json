@@ -1,0 +1,17 @@
+{
+ "model": "sonnet",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT c.company_name, SUM(o.net_revenue) AS revenue\nFROM marts.fct_orders AS o\nJOIN marts.dim_customers AS c ON c.customer_id = o.customer_id\nWHERE o.is_revenue\n  AND o.order_date >= DATE '2025-01-01'\n  AND o.order_date < DATE '2026-01-01'\nGROUP BY c.customer_id, c.company_name\nORDER BY revenue DESC, c.customer_id\nLIMIT 5",
+  "explanation": "Revenue is the net revenue in EUR of completed orders, excluding shipping, for orders placed in 2025. It is grouped by customer account, because company names are not unique. Ties are broken by customer number."
+ },
+ "cost_usd": 0.0038036000000000003,
+ "duration_ms": 2357,
+ "wall_ms": 3534,
+ "attempts": 1,
+ "key": "e90891a641c1498e"
+}

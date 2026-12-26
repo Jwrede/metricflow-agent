@@ -1,0 +1,30 @@
+{
+ "model": "sonnet",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "output": {
+  "covered": true,
+  "metrics": [
+   "active_customers"
+  ],
+  "group_by": [
+   "metric_time__year"
+  ],
+  "filters": [],
+  "order_by": [
+   {
+    "field": "metric_time__year",
+    "desc": false
+   }
+  ],
+  "limit": null,
+  "explanation": "Counts the distinct customers with at least one completed order in each year. The data covers 2024 and 2025. A customer active in both years counts once in each, so don't add the yearly figures together to get a total."
+ },
+ "cost_usd": 0.0031603000000000004,
+ "duration_ms": 2133,
+ "wall_ms": 3117,
+ "attempts": 1,
+ "key": "ee90584963b169aa"
+}

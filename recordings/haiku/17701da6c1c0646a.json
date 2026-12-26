@@ -1,0 +1,21 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "covered": false,
+  "metrics": [],
+  "group_by": [],
+  "filters": [],
+  "order_by": [],
+  "limit": null,
+  "explanation": "The catalog cannot answer this question. The closest metric, active_customers, counts customers with at least one completed order in a period, which is the complement of what is needed. Answering \"never placed a completed order\" requires a total count of customer accounts minus customers with a completed order, across all time. The catalog has no total customer count: new_customers counts accounts created in a period (metric_time = created_at), so it misses accounts created before the data window and cannot be used as a total. It also has no metric or filter that flags customers with zero completed orders. Subtracting active_customers from new_customers would approximate the answer with mismatched populations, so I have not done that. To answer this, the catalog would need a metric for total customer accounts (all time, not period-bound) or a \"customers with no completed orders\" count."
+ },
+ "cost_usd": 0.00040357,
+ "duration_ms": 4190,
+ "wall_ms": 5136,
+ "attempts": 1,
+ "key": "17701da6c1c0646a"
+}

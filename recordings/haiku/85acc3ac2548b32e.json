@@ -1,0 +1,34 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "covered": true,
+  "metrics": [
+   "active_customers"
+  ],
+  "group_by": [],
+  "filters": [
+   {
+    "field": "metric_time",
+    "op": ">=",
+    "value": "2025-10-01"
+   },
+   {
+    "field": "metric_time",
+    "op": "<=",
+    "value": "2025-12-31"
+   }
+  ],
+  "order_by": [],
+  "limit": null,
+  "explanation": "The active_customers metric counts distinct customers with at least one completed order in the period. Q4 2025 is 2025-10-01 through 2025-12-31, applied as a metric_time range filter. No group-by is needed because the question asks for a single total for the quarter."
+ },
+ "cost_usd": 0.0007164700000000001,
+ "duration_ms": 2496,
+ "wall_ms": 3454,
+ "attempts": 1,
+ "key": "85acc3ac2548b32e"
+}

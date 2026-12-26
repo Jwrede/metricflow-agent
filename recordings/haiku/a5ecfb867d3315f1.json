@@ -1,0 +1,17 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT SUM(l.net_amount) AS electronics_15pct_product_revenue_eur FROM marts.fct_order_lines AS l JOIN marts.dim_products AS p ON p.product_id = l.product_id WHERE p.category = 'electronics' AND l.discount_pct = 15 AND l.order_status = 'completed' AND l.order_date >= DATE '2025-01-01' AND l.order_date < DATE '2026-01-01'",
+  "explanation": "Product revenue is the net revenue of order lines of completed orders, so the query sums net_amount on lines where order_status = 'completed'. It filters to electronics via dim_products.category, to 15 percent line discounts (discount_pct = 15), and to order_date in calendar 2025 (fiscal year equals calendar year). The result is in EUR. If no lines match, the sum returns NULL."
+ },
+ "cost_usd": 0.00041642000000000003,
+ "duration_ms": 3321,
+ "wall_ms": 4459,
+ "attempts": 1,
+ "key": "a5ecfb867d3315f1"
+}

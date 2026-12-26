@@ -1,0 +1,17 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT p.method AS payment_method, AVG(p.days_to_pay) AS avg_days_to_pay, COUNT(*) AS payment_count FROM marts.fct_payments AS p GROUP BY p.method ORDER BY p.method",
+  "explanation": "avg_days_to_pay is the average of days between order date and payment date over payments, grouped by method (metric_time = paid_at). fct_payments has one row per payment with days_to_pay and method, so the query averages days_to_pay per method across all payments, with no filters. payment_count is included to show how many payments each average is based on."
+ },
+ "cost_usd": 0.00099831,
+ "duration_ms": 2618,
+ "wall_ms": 3520,
+ "attempts": 1,
+ "key": "47aa8e76e04766e7"
+}

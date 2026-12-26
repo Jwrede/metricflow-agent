@@ -1,0 +1,17 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT SUM(o.net_revenue) AS revenue_eur\nFROM marts.fct_orders AS o\nJOIN marts.dim_customers AS c\n  ON c.customer_id = o.customer_id\nJOIN marts.dim_sales_reps AS r\n  ON r.sales_rep_id = o.sales_rep_id\nWHERE o.is_revenue\n  AND c.segment = 'enterprise'\n  AND r.region = 'DACH'\n  AND o.order_date >= DATE '2025-01-01'\n  AND o.order_date < DATE '2026-01-01';",
+  "explanation": "Revenue is net_revenue of completed orders (is_revenue = true), with order_date in 2025 (calendar year = fiscal year). The customer's segment is 'enterprise' from dim_customers. The DACH sales region comes from dim_sales_reps.region, joined through the order's sales_rep_id, since the question refers to the sales region rather than the customer's country. Shipping fees are excluded because net_revenue does not include them. If the question should instead mean customers located in DE, AT or CH, the join would use dim_customers.country rather than the sales rep region."
+ },
+ "cost_usd": 0.00048989,
+ "duration_ms": 4010,
+ "wall_ms": 5172,
+ "attempts": 1,
+ "key": "18c2330a6203793f"
+}

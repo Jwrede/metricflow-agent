@@ -1,0 +1,17 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT\n  d.month_start,\n  ROUND(SUM(COALESCE(r.monthly_revenue, 0)) OVER (ORDER BY d.month_start), 2) AS revenue_ytd_eur\nFROM generate_series(DATE '2025-01-01', DATE '2025-12-01', INTERVAL '1 month') AS d(month_start)\nLEFT JOIN (\n  SELECT\n    o.order_month AS month_start,\n    SUM(o.net_revenue) AS monthly_revenue\n  FROM marts.fct_orders AS o\n  WHERE o.is_revenue\n    AND o.order_month >= DATE '2025-01-01'\n    AND o.order_month < DATE '2026-01-01'\n  GROUP BY o.order_month\n) AS r\n  ON r.month_start = d.month_start\nORDER BY d.month_start",
+  "explanation": "Year-to-date revenue at the end of each month of 2025, following the revenue_ytd definition: net revenue of completed orders (is_revenue = true), summed by order_month and accumulated from 1 January through each month. generate_series ensures all 12 months appear in calendar order, with zero for any month without revenue. Shipping fees are excluded because net_revenue is used."
+ },
+ "cost_usd": 0.0007714,
+ "duration_ms": 6042,
+ "wall_ms": 6830,
+ "attempts": 1,
+ "key": "fd3d367cc626ba55"
+}

@@ -1,0 +1,42 @@
+{
+ "model": "sonnet",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "output": {
+  "covered": true,
+  "metrics": [
+   "revenue"
+  ],
+  "group_by": [
+   "customer",
+   "customer__company_name"
+  ],
+  "filters": [
+   {
+    "field": "metric_time",
+    "op": ">=",
+    "value": "2025-01-01"
+   },
+   {
+    "field": "metric_time",
+    "op": "<=",
+    "value": "2025-12-31"
+   }
+  ],
+  "order_by": [
+   {
+    "field": "revenue",
+    "desc": true
+   }
+  ],
+  "limit": 5,
+  "explanation": "Top five customers by 2025 net revenue (completed orders, after discount, without shipping), shown with company name. Results are grouped by customer ID as well, so two accounts with the same company name stay separate."
+ },
+ "cost_usd": 0.0131586,
+ "duration_ms": 2628,
+ "wall_ms": 3479,
+ "attempts": 1,
+ "key": "0651351263919753"
+}

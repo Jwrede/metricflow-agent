@@ -1,0 +1,17 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT EXTRACT(YEAR FROM created_at)::int AS created_year, COUNT(customer_id) AS new_customers FROM marts.dim_customers GROUP BY 1 ORDER BY 1;",
+  "explanation": "The new_customers KPI counts customer accounts by created_at, whether or not they ordered. marts.dim_customers has one row per account (customer_id is the primary key), so counting customer_id grouped by the calendar year of created_at gives the number of accounts created per year. Fiscal year equals the calendar year. No restricted columns are used."
+ },
+ "cost_usd": 0.00030974,
+ "duration_ms": 2792,
+ "wall_ms": 3735,
+ "attempts": 1,
+ "key": "437b1c31007ba56a"
+}

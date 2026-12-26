@@ -1,0 +1,21 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "covered": false,
+  "metrics": [],
+  "group_by": [],
+  "filters": [],
+  "order_by": [],
+  "limit": null,
+  "explanation": "The semantic layer has no marketing spend metric and no marketing channel dimension. The catalog covers revenue, orders, cancellations, discounts, gross margin, COGS, payments, customers, units sold and sales rep region, but nothing that records advertising or marketing expenditure, and no channel field to split it by. I did not substitute a related metric such as discount_amount or gross_margin. To answer this, the catalog would need a marketing spend metric (for example, marketing cost in EUR by date) and a channel dimension on that data."
+ },
+ "cost_usd": 0.0006828699999999999,
+ "duration_ms": 2182,
+ "wall_ms": 3212,
+ "attempts": 1,
+ "key": "70c3fd948121e9c5"
+}

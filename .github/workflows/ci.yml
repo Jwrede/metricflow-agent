@@ -1,0 +1,59 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "41 6 * * 1"
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_PASSWORD: pw
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 2s --health-timeout 5s --health-retries 30
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.12"]
+    env:
+      MFA_PGPORT: "5432"
+      DBT_PROFILES_DIR: warehouse
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install -e .[dev] -c ci-constraints.txt
+      - name: seeds are reproducible
+        run: |
+          python scripts/gen_seeds.py /tmp/seeds
+          for f in warehouse/seeds/*.csv; do cmp "$f" "/tmp/seeds/$(basename "$f")"; done
+      - name: dbt build (seeds, models, data tests, time spine)
+        run: dbt build --project-dir warehouse
+      - name: MetricFlow validates the semantic layer against the warehouse
+        working-directory: warehouse
+        run: mf validate-configs
+      - name: agent role (column grants) and audit log
+        run: metricflow-agent setup
+      - name: tests (unit and PostgreSQL)
+        env:
+          MFA_TEST_DB: "1"
+        run: pytest -v tests
+      - name: measurement replay must reproduce the committed results
+        run: |
+          metricflow-agent measure --mode replay --model haiku --model sonnet --reps 3 --out /tmp/results
+          diff -u results/summary.json /tmp/results/summary.json
+          for f in results/*.jsonl; do diff -u "$f" "/tmp/results/$(basename "$f")"; done
+      - name: example (replayed questions, audit log)
+        run: |
+          metricflow-agent ask "Which five customers brought the most revenue in 2025?" --model sonnet
+          metricflow-agent ask "How many customers have never placed a completed order?" --model sonnet
+          metricflow-agent audit -n 4

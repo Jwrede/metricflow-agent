@@ -1,0 +1,17 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT c.segment AS customer_segment, ROUND(SUM(o.net_revenue)::numeric / COUNT(*), 2) AS aov_eur, COUNT(*) AS completed_orders FROM marts.fct_orders o JOIN marts.dim_customers c ON c.customer_id = o.customer_id WHERE o.is_revenue GROUP BY c.segment ORDER BY c.segment",
+  "explanation": "AOV is revenue divided by completed orders, per the KPI glossary. Revenue is net_revenue on orders with is_revenue true (status completed), so shipping fees and non-completed orders are excluded. Orders are joined to dim_customers to get the segment. The query covers the full 2024-2025 period with no date filter, and returns AOV in EUR rounded to 2 decimals, plus the completed order count per segment for context."
+ },
+ "cost_usd": 0.00039829000000000004,
+ "duration_ms": 3169,
+ "wall_ms": 4179,
+ "attempts": 1,
+ "key": "69ed8eea3470bae6"
+}

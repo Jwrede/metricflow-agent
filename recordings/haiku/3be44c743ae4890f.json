@@ -1,0 +1,17 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT c.segment AS customer_segment, ROUND(SUM(o.net_revenue)::numeric / COUNT(*), 2) AS aov_eur FROM marts.fct_orders o JOIN marts.dim_customers c ON c.customer_id = o.customer_id WHERE o.is_revenue GROUP BY c.segment ORDER BY c.segment",
+  "explanation": "AOV per segment follows the glossary definition: revenue (sum of net_revenue for completed orders, is_revenue = true) divided by the number of completed orders. Orders are joined to dim_customers on customer_id to get the segment. The query covers the full 2024-2025 period with no date filter, and the result is rounded to 2 decimals in EUR."
+ },
+ "cost_usd": 0.00037229,
+ "duration_ms": 2895,
+ "wall_ms": 3931,
+ "attempts": 1,
+ "key": "3be44c743ae4890f"
+}

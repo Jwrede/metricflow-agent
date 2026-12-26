@@ -1,0 +1,21 @@
+{
+ "model": "sonnet",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "output": {
+  "covered": false,
+  "metrics": [],
+  "group_by": [],
+  "filters": [],
+  "order_by": [],
+  "limit": null,
+  "explanation": "The catalog has no metric that counts customers without a completed order. active_customers counts only those with at least one completed order, and new_customers counts accounts created in a period, whether or not they ordered. Answering this needs a governed metric such as \"customers without a completed order\", based on all customer accounts.\n\nAs a possible workaround, you could query new_customers and active_customers over all time and subtract one from the other yourself. That is only correct if every customer account was created within the period those figures cover and every completed order belongs to one of those accounts. I haven't checked either condition, so I haven't run this as the answer."
+ },
+ "cost_usd": 0.0076605,
+ "duration_ms": 5359,
+ "wall_ms": 6128,
+ "attempts": 1,
+ "key": "10c84cf3759a87ac"
+}

@@ -1,0 +1,17 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT EXTRACT(YEAR FROM order_date)::int AS order_year, SUM(net_revenue) AS revenue_eur FROM marts.fct_orders WHERE is_revenue GROUP BY 1 ORDER BY 1;",
+  "explanation": "Revenue is the net revenue of completed orders (is_revenue = true), excluding shipping, cancelled, returned and open orders. The query sums net_revenue from marts.fct_orders and groups by the calendar year of order_date, which matches the fiscal year. The data covers 2024 and 2025, so the result has one row per year."
+ },
+ "cost_usd": 0.0009641100000000001,
+ "duration_ms": 2607,
+ "wall_ms": 3585,
+ "attempts": 1,
+ "key": "66829890d7e8809f"
+}

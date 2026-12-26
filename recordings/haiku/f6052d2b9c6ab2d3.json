@@ -1,0 +1,17 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT SUM(o.shipping_fee) AS shipping_fees_eur FROM marts.fct_orders o WHERE o.is_revenue = true AND o.order_date >= DATE '2025-01-01' AND o.order_date < DATE '2026-01-01'",
+  "explanation": "Shipping fees are stored on marts.fct_orders and are not revenue. Completed orders are identified by is_revenue = true (status = 'completed'). Fiscal year equals the calendar year, so 2025 is filtered on order_date between 2025-01-01 (inclusive) and 2026-01-01 (exclusive). The query sums shipping_fee in EUR as shipping_fees_eur."
+ },
+ "cost_usd": 0.00032434,
+ "duration_ms": 2839,
+ "wall_ms": 3777,
+ "attempts": 1,
+ "key": "f6052d2b9c6ab2d3"
+}

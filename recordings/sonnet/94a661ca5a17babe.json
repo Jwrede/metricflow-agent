@@ -1,0 +1,17 @@
+{
+ "model": "sonnet",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT p.method, AVG(p.days_to_pay) AS avg_days_to_pay FROM marts.fct_payments AS p GROUP BY p.method ORDER BY p.method",
+  "explanation": "Averages days_to_pay (payment date minus order date) over all incoming payments, grouped by payment method."
+ },
+ "cost_usd": 0.0023729,
+ "duration_ms": 1745,
+ "wall_ms": 2792,
+ "attempts": 1,
+ "key": "94a661ca5a17babe"
+}

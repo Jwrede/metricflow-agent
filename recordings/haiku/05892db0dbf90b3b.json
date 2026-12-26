@@ -1,0 +1,17 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT order_month,\n       SUM(net_revenue)::numeric / COUNT(*) AS aov_eur\nFROM marts.fct_orders\nWHERE is_revenue\n  AND order_date >= DATE '2025-01-01'\n  AND order_date < DATE '2025-04-01'\nGROUP BY order_month\nORDER BY order_month;",
+  "explanation": "AOV is net revenue of completed orders divided by the number of completed orders, grouped by order_month. Filtering on is_revenue restricts to completed orders, and the date range covers Q1 2025 (January to March). Ordering by order_month returns the months in calendar order."
+ },
+ "cost_usd": 0.00039587,
+ "duration_ms": 3233,
+ "wall_ms": 4167,
+ "attempts": 1,
+ "key": "05892db0dbf90b3b"
+}

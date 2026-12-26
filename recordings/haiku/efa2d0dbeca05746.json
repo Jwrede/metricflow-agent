@@ -1,0 +1,17 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT\n  r.region AS sales_region,\n  SUM(CASE WHEN EXTRACT(YEAR FROM o.order_date) = 2025 THEN o.net_revenue END) AS revenue_2025,\n  SUM(CASE WHEN EXTRACT(YEAR FROM o.order_date) = 2024 THEN o.net_revenue END) AS revenue_2024,\n  (SUM(CASE WHEN EXTRACT(YEAR FROM o.order_date) = 2025 THEN o.net_revenue END)\n     - SUM(CASE WHEN EXTRACT(YEAR FROM o.order_date) = 2024 THEN o.net_revenue END))\n    / NULLIF(SUM(CASE WHEN EXTRACT(YEAR FROM o.order_date) = 2024 THEN o.net_revenue END), 0) AS revenue_yoy_growth\nFROM marts.fct_orders AS o\nJOIN marts.dim_sales_reps AS r\n  ON r.sales_rep_id = o.sales_rep_id\nWHERE o.is_revenue\n  AND o.order_date >= DATE '2024-01-01'\n  AND o.order_date < DATE '2026-01-01'\nGROUP BY r.region\nORDER BY r.region;",
+  "explanation": "Revenue (net_revenue of completed orders, is_revenue = true) is grouped by the sales rep's region via fct_orders.sales_rep_id -> dim_sales_reps.region, for 2024 and 2025. YoY growth = (revenue 2025 - revenue 2024) / revenue 2024, returned as a fraction. Restricting to 2024-2025 order dates covers both years in the data. The NULLIF guards against a region with zero 2024 revenue."
+ },
+ "cost_usd": 0.00067186,
+ "duration_ms": 4966,
+ "wall_ms": 5946,
+ "attempts": 1,
+ "key": "efa2d0dbeca05746"
+}

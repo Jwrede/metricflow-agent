@@ -1,0 +1,34 @@
+{
+ "model": "sonnet",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "output": {
+  "covered": true,
+  "metrics": [
+   "active_customers"
+  ],
+  "group_by": [],
+  "filters": [
+   {
+    "field": "metric_time",
+    "op": ">=",
+    "value": "2025-10-01"
+   },
+   {
+    "field": "metric_time",
+    "op": "<=",
+    "value": "2025-12-31"
+   }
+  ],
+  "order_by": [],
+  "limit": null,
+  "explanation": "Counts distinct customers with at least one completed order between 1 October and 31 December 2025. No time grouping is used, so a customer who ordered in several months is counted once."
+ },
+ "cost_usd": 0.0123586,
+ "duration_ms": 2259,
+ "wall_ms": 3257,
+ "attempts": 1,
+ "key": "84a8e2f991fee66a"
+}

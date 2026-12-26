@@ -1,0 +1,34 @@
+{
+ "model": "sonnet",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "output": {
+  "covered": true,
+  "metrics": [
+   "gross_margin"
+  ],
+  "group_by": [],
+  "filters": [
+   {
+    "field": "metric_time",
+    "op": ">=",
+    "value": "2025-01-01"
+   },
+   {
+    "field": "metric_time",
+    "op": "<=",
+    "value": "2025-12-31"
+   }
+  ],
+  "order_by": [],
+  "limit": null,
+  "explanation": "Total gross margin in EUR for 2025: net revenue minus cost of goods sold, on completed orders only."
+ },
+ "cost_usd": 0.0032008,
+ "duration_ms": 2271,
+ "wall_ms": 3208,
+ "attempts": 1,
+ "key": "7c26e7e827c28d4a"
+}

@@ -1,0 +1,17 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT EXTRACT(YEAR FROM o.order_date)::int AS order_year, COUNT(DISTINCT o.customer_id) AS active_customers FROM marts.fct_orders o WHERE o.is_revenue = true GROUP BY 1 ORDER BY 1",
+  "explanation": "Active customers is defined as distinct customers with at least one completed order in the period. Completed orders are the orders with is_revenue = true (status = 'completed'). The query groups them by calendar year of order_date, which matches the fiscal year, and counts distinct customer_id per year. The data covers 2024 and 2025."
+ },
+ "cost_usd": 0.00029373,
+ "duration_ms": 2459,
+ "wall_ms": 3540,
+ "attempts": 1,
+ "key": "75e3219f43170f84"
+}

@@ -1,0 +1,41 @@
+{
+ "model": "sonnet",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "output": {
+  "covered": true,
+  "metrics": [
+   "aov"
+  ],
+  "group_by": [
+   "metric_time__month"
+  ],
+  "filters": [
+   {
+    "field": "metric_time",
+    "op": ">=",
+    "value": "2025-01-01"
+   },
+   {
+    "field": "metric_time",
+    "op": "<=",
+    "value": "2025-03-31"
+   }
+  ],
+  "order_by": [
+   {
+    "field": "metric_time__month",
+    "desc": false
+   }
+  ],
+  "limit": null,
+  "explanation": "Average order value (revenue / completed orders, in EUR) per month for January to March 2025, in calendar order."
+ },
+ "cost_usd": 0.0034017000000000006,
+ "duration_ms": 2540,
+ "wall_ms": 3521,
+ "attempts": 1,
+ "key": "573dd3611bc69932"
+}

@@ -1,0 +1,17 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT o.status AS order_status, COUNT(*) AS orders_placed FROM marts.fct_orders AS o WHERE o.order_date >= DATE '2025-01-01' AND o.order_date < DATE '2026-01-01' GROUP BY o.status ORDER BY o.status;",
+  "explanation": "Orders are counted from marts.fct_orders, filtered to order_date in calendar year 2025 (fiscal year equals calendar year), and grouped by status. This follows the \"orders\" KPI, which counts orders placed across all statuses (completed, cancelled, returned, open). Each row gives the count for one status."
+ },
+ "cost_usd": 0.00093671,
+ "duration_ms": 2269,
+ "wall_ms": 3191,
+ "attempts": 1,
+ "key": "b137d075d1f4e1f8"
+}

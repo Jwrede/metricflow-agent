@@ -1,0 +1,21 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "covered": false,
+  "metrics": [],
+  "group_by": [],
+  "filters": [],
+  "order_by": [],
+  "limit": null,
+  "explanation": "The catalog has no metric that counts order lines. The closest metrics are completed_orders (number of completed orders) and units_sold (quantity of units on lines of completed orders). Dividing units_sold by completed_orders would give average units per order, not average order lines per order, so I did not use it as a substitute. Adding a line-count metric (for example, a count of order_line rows on completed orders) to the semantic layer would make this question answerable."
+ },
+ "cost_usd": 0.00069757,
+ "duration_ms": 2188,
+ "wall_ms": 3155,
+ "attempts": 1,
+ "key": "4afb7e9a146e2cb0"
+}

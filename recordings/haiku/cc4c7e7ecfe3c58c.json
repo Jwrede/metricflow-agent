@@ -1,0 +1,17 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": false,
+  "sql": null,
+  "explanation": "The warehouse has no data on support tickets. The available tables are marts.dim_customers, marts.dim_products, marts.dim_sales_reps, marts.fct_order_lines, marts.fct_orders and marts.fct_payments, and none of them record support tickets or customer service cases. The question cannot be answered from this warehouse, so no query is provided. If ticket data is needed, it would have to come from a source system that is loaded into the warehouse."
+ },
+ "cost_usd": 0.0008605100000000001,
+ "duration_ms": 1975,
+ "wall_ms": 2860,
+ "attempts": 1,
+ "key": "cc4c7e7ecfe3c58c"
+}

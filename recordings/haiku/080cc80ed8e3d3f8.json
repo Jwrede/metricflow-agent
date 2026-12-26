@@ -1,0 +1,17 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "WITH product_rev AS (\n  SELECT\n    d.category,\n    d.product_id,\n    d.product_name,\n    SUM(l.net_amount) AS product_revenue\n  FROM marts.fct_order_lines AS l\n  JOIN marts.dim_products AS d\n    ON d.product_id = l.product_id\n  WHERE l.order_status = 'completed'\n    AND l.order_date >= DATE '2025-01-01'\n    AND l.order_date < DATE '2026-01-01'\n  GROUP BY d.category, d.product_id, d.product_name\n),\nranked AS (\n  SELECT\n    category,\n    product_name,\n    product_revenue,\n    ROW_NUMBER() OVER (PARTITION BY category ORDER BY product_revenue DESC, product_id) AS rn\n  FROM product_rev\n)\nSELECT\n  category,\n  product_name,\n  product_revenue\nFROM ranked\nWHERE rn = 1\nORDER BY category;",
+  "explanation": "Product revenue is defined as net revenue of order lines of completed orders (fct_order_lines.net_amount where order_status = 'completed'), so I used that rather than order-level revenue. Filtered to order_date in 2025 (fiscal year = calendar year), grouped by product, joined to dim_products for category and name, and used ROW_NUMBER per category to pick the top product by product_revenue. Ties are broken by product_id. The query was not executed here, so results are unverified."
+ },
+ "cost_usd": 0.00124821,
+ "duration_ms": 4849,
+ "wall_ms": 5771,
+ "attempts": 1,
+ "key": "080cc80ed8e3d3f8"
+}

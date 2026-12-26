@@ -1,0 +1,17 @@
+{
+ "model": "sonnet",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT CAST(EXTRACT(YEAR FROM created_at) AS integer) AS created_year, COUNT(customer_id) AS new_customers FROM marts.dim_customers GROUP BY 1 ORDER BY 1",
+  "explanation": "Counts customer accounts by the year of their creation date (the new_customers KPI), whether or not they have ordered. Accounts created before 2024 will appear under their own years if present."
+ },
+ "cost_usd": 0.0027622000000000002,
+ "duration_ms": 2012,
+ "wall_ms": 3006,
+ "attempts": 1,
+ "key": "2b83bc3acd991797"
+}

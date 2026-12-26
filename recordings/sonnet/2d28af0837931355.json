@@ -1,0 +1,17 @@
+{
+ "model": "sonnet",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT SUM(o.gross_margin) AS gross_margin\nFROM marts.fct_orders AS o\nWHERE o.is_revenue\n  AND o.order_date >= DATE '2025-01-01'\n  AND o.order_date < DATE '2026-01-01'",
+  "explanation": "This is the gross margin in EUR (net revenue minus cost of goods sold) of completed orders with an order date in 2025. Cancelled, returned and open orders are excluded, and shipping fees are not included."
+ },
+ "cost_usd": 0.016744000000000002,
+ "duration_ms": 1971,
+ "wall_ms": 2986,
+ "attempts": 1,
+ "key": "2d28af0837931355"
+}

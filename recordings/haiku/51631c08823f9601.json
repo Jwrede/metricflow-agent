@@ -1,0 +1,17 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT c.segment, SUM(o.net_revenue) AS revenue_eur FROM marts.fct_orders o JOIN marts.dim_customers c ON c.customer_id = o.customer_id WHERE o.is_revenue AND o.order_date >= DATE '2024-01-01' AND o.order_date < DATE '2025-01-01' GROUP BY c.segment ORDER BY c.segment;",
+  "explanation": "Revenue per customer segment for 2024 is net revenue of completed orders (is_revenue = true, order_date in 2024), summed per customer segment. The orders are joined to dim_customers on customer_id, which is that table's primary key, so each order maps to exactly one segment. Shipping fees are excluded because net_revenue does not include them."
+ },
+ "cost_usd": 0.00037828000000000004,
+ "duration_ms": 3052,
+ "wall_ms": 4050,
+ "attempts": 1,
+ "key": "51631c08823f9601"
+}

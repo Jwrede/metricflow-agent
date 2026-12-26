@@ -1,0 +1,34 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "covered": true,
+  "metrics": [
+   "gross_margin"
+  ],
+  "group_by": [],
+  "filters": [
+   {
+    "field": "metric_time",
+    "op": ">=",
+    "value": "2025-01-01"
+   },
+   {
+    "field": "metric_time",
+    "op": "<=",
+    "value": "2025-12-31"
+   }
+  ],
+  "order_by": [],
+  "limit": null,
+  "explanation": "The catalog has a gross_margin metric defined as the gross margin in EUR of completed orders (net revenue minus cost of goods sold). I filtered metric_time to 2025-01-01 through 2025-12-31 and did not group, so the result is one total for calendar year 2025."
+ },
+ "cost_usd": 0.00068647,
+ "duration_ms": 1937,
+ "wall_ms": 2843,
+ "attempts": 1,
+ "key": "7df2b6e621955940"
+}

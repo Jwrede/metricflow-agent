@@ -1,0 +1,17 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "WITH product_rev AS (\n  SELECT p.category,\n         p.product_name,\n         p.product_id,\n         SUM(l.net_amount) AS product_revenue\n  FROM marts.fct_order_lines AS l\n  JOIN marts.dim_products AS p\n    ON p.product_id = l.product_id\n  WHERE l.order_status = 'completed'\n    AND l.order_date >= DATE '2025-01-01'\n    AND l.order_date < DATE '2026-01-01'\n  GROUP BY p.category, p.product_id, p.product_name\n),\nranked AS (\n  SELECT category,\n         product_name,\n         product_revenue,\n         RANK() OVER (PARTITION BY category ORDER BY product_revenue DESC) AS revenue_rank\n  FROM product_rev\n)\nSELECT category,\n       product_name,\n       ROUND(product_revenue, 2) AS product_revenue_eur\nFROM ranked\nWHERE revenue_rank = 1\nORDER BY category;",
+  "explanation": "Revenue by product uses product_revenue: net_amount of order lines of completed orders (order_status = 'completed'), grouped by product and filtered to order_date in 2025 (fiscal year = calendar year). The top product per category is found with RANK() over product revenue within each category, so ties are all returned. Category and product name come from marts.dim_products. Grouping by product_id as well as name keeps distinct SKUs apart even if names repeat."
+ },
+ "cost_usd": 0.00128121,
+ "duration_ms": 4735,
+ "wall_ms": 5686,
+ "attempts": 1,
+ "key": "ed83439a08a875fa"
+}

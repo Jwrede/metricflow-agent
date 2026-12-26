@@ -1,0 +1,17 @@
+{
+ "model": "sonnet",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT EXTRACT(YEAR FROM o.order_date)::int AS order_year,\n       COUNT(*) FILTER (WHERE o.status = 'returned')::numeric\n         / NULLIF(COUNT(*) FILTER (WHERE o.status IN ('completed', 'returned')), 0) AS return_rate\nFROM marts.fct_orders AS o\nGROUP BY EXTRACT(YEAR FROM o.order_date)\nORDER BY order_year",
+  "explanation": "Return rate per order year is returned orders divided by completed plus returned orders, as a fraction. Cancelled and open orders are excluded. The year is based on the order date, not the date of the return."
+ },
+ "cost_usd": 0.017616,
+ "duration_ms": 2408,
+ "wall_ms": 3400,
+ "attempts": 1,
+ "key": "b494e5ea00008b03"
+}

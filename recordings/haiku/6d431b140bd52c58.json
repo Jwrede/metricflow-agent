@@ -1,0 +1,21 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "covered": false,
+  "metrics": [],
+  "group_by": [],
+  "filters": [],
+  "order_by": [],
+  "limit": null,
+  "explanation": "The catalog has no median metric. The closest metric, aov, is an average (revenue / completed_orders), not a median, so I did not substitute it. Median order value would need a median aggregation over per-order revenue for completed orders, which the semantic layer does not provide. The available alternative is aov for 2025, which is the mean, if the user wants that instead."
+ },
+ "cost_usd": 0.0002116,
+ "duration_ms": 2132,
+ "wall_ms": 3040,
+ "attempts": 1,
+ "key": "6d431b140bd52c58"
+}

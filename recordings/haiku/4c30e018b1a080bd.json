@@ -1,0 +1,17 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT p.category, SUM(l.quantity) AS units_sold FROM marts.fct_order_lines AS l JOIN marts.dim_products AS p ON p.product_id = l.product_id WHERE l.order_status = 'completed' AND l.order_date >= DATE '2025-01-01' AND l.order_date < DATE '2026-01-01' GROUP BY p.category ORDER BY p.category;",
+  "explanation": "units_sold is the quantity on order lines of completed orders. I joined fct_order_lines to dim_products to get the category, kept only completed lines (order_status = 'completed') with order_date in calendar 2025 (fiscal year equals calendar year), and summed quantity per category."
+ },
+ "cost_usd": 0.00100901,
+ "duration_ms": 2643,
+ "wall_ms": 3556,
+ "attempts": 1,
+ "key": "4c30e018b1a080bd"
+}

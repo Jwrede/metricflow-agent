@@ -1,0 +1,25 @@
+{
+ "model": "sonnet",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "output": {
+  "covered": true,
+  "metrics": [
+   "avg_days_to_pay"
+  ],
+  "group_by": [
+   "payment__method"
+  ],
+  "filters": [],
+  "order_by": [],
+  "limit": null,
+  "explanation": "Average days between order date and payment date, broken down by payment method. No time filter is applied, so it covers all payments, including those made up to 2026-02."
+ },
+ "cost_usd": 0.011850600000000001,
+ "duration_ms": 2051,
+ "wall_ms": 2925,
+ "attempts": 1,
+ "key": "34dc9182e30d5039"
+}

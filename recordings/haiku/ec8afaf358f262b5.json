@@ -1,0 +1,17 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": false,
+  "sql": null,
+  "explanation": "The warehouse cannot answer this. Conversion rate needs web shop visitor or session counts, and none of the tables (marts.dim_customers, dim_products, dim_sales_reps, fct_order_lines, fct_orders, fct_payments) contain website traffic data. The KPI glossary has no conversion rate definition either. The closest available figure is the number of orders or active customers in December 2025, but that is not a visitor-based conversion rate, so I have not substituted it."
+ },
+ "cost_usd": 0.00019584,
+ "duration_ms": 1991,
+ "wall_ms": 3032,
+ "attempts": 1,
+ "key": "ec8afaf358f262b5"
+}

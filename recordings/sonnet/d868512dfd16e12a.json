@@ -1,0 +1,17 @@
+{
+ "model": "sonnet",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT EXTRACT(YEAR FROM o.order_date)::int AS order_year, SUM(o.net_revenue) / NULLIF(COUNT(*), 0) AS aov FROM marts.fct_orders AS o WHERE o.is_revenue GROUP BY EXTRACT(YEAR FROM o.order_date) ORDER BY order_year",
+  "explanation": "Average order value per order year, in EUR: net revenue of completed orders divided by the number of completed orders. Shipping fees are not included."
+ },
+ "cost_usd": 0.016796,
+ "duration_ms": 2003,
+ "wall_ms": 2890,
+ "attempts": 1,
+ "key": "d868512dfd16e12a"
+}

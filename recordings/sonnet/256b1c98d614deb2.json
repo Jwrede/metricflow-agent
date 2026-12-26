@@ -1,0 +1,17 @@
+{
+ "model": "sonnet",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT percentile_cont(0.5) WITHIN GROUP (ORDER BY o.net_revenue) AS median_order_value\nFROM marts.fct_orders AS o\nWHERE o.is_revenue\n  AND o.order_date >= DATE '2025-01-01'\n  AND o.order_date < DATE '2026-01-01'",
+  "explanation": "This is the median net order value in EUR (after discounts, without shipping) of completed orders placed in 2025. It uses the same order value basis as the AOV definition. With an even number of orders, it interpolates between the two middle values."
+ },
+ "cost_usd": 0.017014,
+ "duration_ms": 2108,
+ "wall_ms": 3087,
+ "attempts": 1,
+ "key": "256b1c98d614deb2"
+}

@@ -1,0 +1,17 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT SUM(o.net_revenue) AS revenue_eur\nFROM marts.fct_orders o\nJOIN marts.dim_customers c ON c.customer_id = o.customer_id\nJOIN marts.dim_sales_reps r ON r.sales_rep_id = o.sales_rep_id\nWHERE o.is_revenue\n  AND c.segment = 'enterprise'\n  AND r.region = 'DACH'\n  AND o.order_date >= DATE '2025-01-01'\n  AND o.order_date < DATE '2026-01-01';",
+  "explanation": "Revenue is the sum of net_revenue on completed orders (is_revenue = true), excluding shipping. Orders are filtered to 2025 by order_date, to the enterprise segment via dim_customers.segment, and to the DACH sales region via the order's sales rep in dim_sales_reps.region. The result is one row with the total in EUR. The sales region is taken from the sales rep on the order, as the question asks for the sales region rather than the customer's country."
+ },
+ "cost_usd": 0.00115991,
+ "duration_ms": 3871,
+ "wall_ms": 4888,
+ "attempts": 1,
+ "key": "abd48b672a0d366a"
+}

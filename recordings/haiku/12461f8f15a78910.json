@@ -1,0 +1,17 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT order_month AS month, SUM(net_revenue) AS revenue_eur FROM marts.fct_orders WHERE is_revenue AND order_date >= DATE '2025-01-01' AND order_date < DATE '2026-01-01' GROUP BY order_month ORDER BY revenue_eur DESC LIMIT 1",
+  "explanation": "Revenue is net_revenue of completed orders (is_revenue = true), grouped by order_month and restricted to order dates in 2025. Sorting by revenue descending and taking the top row gives the month with the highest revenue and its amount in EUR. Shipping fees are excluded because net_revenue does not include them."
+ },
+ "cost_usd": 0.00098891,
+ "duration_ms": 2581,
+ "wall_ms": 3582,
+ "attempts": 1,
+ "key": "12461f8f15a78910"
+}

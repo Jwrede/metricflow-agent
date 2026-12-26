@@ -1,0 +1,17 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT SUM(discount_amount) / NULLIF(SUM(gross_amount), 0) AS discount_rate FROM marts.fct_orders WHERE is_revenue AND order_date >= DATE '2025-01-01' AND order_date < DATE '2026-01-01'",
+  "explanation": "Per the KPI glossary, discount_rate is discount granted divided by gross amount before discount, using completed orders only, as a fraction. The query filters fct_orders to is_revenue (status = 'completed') with order_date in calendar 2025 (fiscal year equals calendar year), sums discount_amount and gross_amount, and divides them. NULLIF guards against division by zero."
+ },
+ "cost_usd": 0.00038474,
+ "duration_ms": 3154,
+ "wall_ms": 4074,
+ "attempts": 1,
+ "key": "ec9d6d2817fc374c"
+}

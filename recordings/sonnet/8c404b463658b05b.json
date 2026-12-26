@@ -1,0 +1,17 @@
+{
+ "model": "sonnet",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT p.method, SUM(p.amount) AS payments_received\nFROM marts.fct_payments AS p\nWHERE p.paid_at >= DATE '2025-01-01' AND p.paid_at < DATE '2026-01-01'\nGROUP BY p.method\nORDER BY payments_received DESC",
+  "explanation": "Sums incoming payments (the payments_received KPI, in EUR including shipping) by payment method, for payments dated in 2025. Refunds on returned orders are recorded outside this table, so they aren't deducted. The data covers 2024-01-01 to 2025-12-31."
+ },
+ "cost_usd": 0.0033535,
+ "duration_ms": 2305,
+ "wall_ms": 3371,
+ "attempts": 1,
+ "key": "8c404b463658b05b"
+}

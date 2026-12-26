@@ -1,0 +1,17 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT p.category, ROUND(SUM(l.net_amount), 2) AS product_revenue_eur FROM marts.fct_order_lines AS l JOIN marts.dim_products AS p ON p.product_id = l.product_id WHERE l.order_status = 'completed' GROUP BY p.category ORDER BY product_revenue_eur DESC",
+  "explanation": "Product revenue is the net amount of order lines of completed orders, so I summed fct_order_lines.net_amount where order_status = 'completed', grouped by dim_products.category, and ordered highest first. The whole period (2024-01-01 to 2025-12-31) is included with no date filter. Per the KPI glossary, product_revenue is the correct measure for revenue by product category and equals total revenue in aggregate."
+ },
+ "cost_usd": 0.00035083,
+ "duration_ms": 3048,
+ "wall_ms": 4186,
+ "attempts": 1,
+ "key": "415ba56b08ca7803"
+}

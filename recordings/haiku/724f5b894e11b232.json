@@ -1,0 +1,17 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "WITH regional_revenue AS (\n  SELECT\n    r.region,\n    EXTRACT(YEAR FROM o.order_date)::int AS order_year,\n    SUM(o.net_revenue) AS revenue\n  FROM marts.fct_orders o\n  JOIN marts.dim_sales_reps r\n    ON r.sales_rep_id = o.sales_rep_id\n  WHERE o.is_revenue\n    AND o.order_date >= DATE '2024-01-01'\n    AND o.order_date < DATE '2026-01-01'\n  GROUP BY r.region, EXTRACT(YEAR FROM o.order_date)::int\n)\nSELECT\n  region,\n  SUM(CASE WHEN order_year = 2025 THEN revenue END) AS revenue_2025,\n  SUM(CASE WHEN order_year = 2024 THEN revenue END) AS revenue_2024,\n  (SUM(CASE WHEN order_year = 2025 THEN revenue END)\n     - SUM(CASE WHEN order_year = 2024 THEN revenue END))\n    / NULLIF(SUM(CASE WHEN order_year = 2024 THEN revenue END), 0) AS revenue_yoy_growth\nFROM regional_revenue\nGROUP BY region\nORDER BY region;",
+  "explanation": "Revenue (net_revenue of completed orders, is_revenue = true) is grouped by the sales rep's region via fct_orders.sales_rep_id -> dim_sales_reps.region, for 2024 and 2025. YoY growth = (revenue 2025 - revenue 2024) / revenue 2024, as a fraction. Shipping fees are excluded, as the revenue definition requires. The query returns one row per region. Regions with no 2024 revenue would return NULL growth."
+ },
+ "cost_usd": 0.00073136,
+ "duration_ms": 5238,
+ "wall_ms": 6085,
+ "attempts": 1,
+ "key": "724f5b894e11b232"
+}

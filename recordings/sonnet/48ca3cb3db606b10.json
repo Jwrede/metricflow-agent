@@ -1,0 +1,21 @@
+{
+ "model": "sonnet",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "output": {
+  "covered": false,
+  "metrics": [],
+  "group_by": [],
+  "filters": [],
+  "order_by": [],
+  "limit": null,
+  "explanation": "The catalog has no metric for lost or churned customers, meaning those with a completed order in 2024 and none in 2025. active_customers counts buyers within a period, but a query can't exclude one period's customers from another's. Subtracting the 2025 count from the 2024 count would only give the net change, not the number of customers lost, so I haven't used it.\n\nWhat's missing is a governed \"churned customers\" metric, or a per-customer flag for activity in each year.\n\nAs a workaround, you could list completed_orders grouped by customer and metric_time__year for 2024-2025. You would then count, outside the semantic layer, the customers who appear in 2024 but not in 2025."
+ },
+ "cost_usd": 0.0059013,
+ "duration_ms": 4213,
+ "wall_ms": 5145,
+ "attempts": 1,
+ "key": "48ca3cb3db606b10"
+}

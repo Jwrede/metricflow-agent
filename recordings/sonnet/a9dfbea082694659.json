@@ -1,0 +1,41 @@
+{
+ "model": "sonnet",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "output": {
+  "covered": true,
+  "metrics": [
+   "gross_margin"
+  ],
+  "group_by": [
+   "sales_rep__region"
+  ],
+  "filters": [
+   {
+    "field": "metric_time",
+    "op": ">=",
+    "value": "2025-01-01"
+   },
+   {
+    "field": "metric_time",
+    "op": "<=",
+    "value": "2025-12-31"
+   }
+  ],
+  "order_by": [
+   {
+    "field": "gross_margin",
+    "desc": true
+   }
+  ],
+  "limit": null,
+  "explanation": "Gross margin in EUR (net revenue minus cost of goods sold, completed orders only) for 2025, by the sales rep's region, highest first."
+ },
+ "cost_usd": 0.012554599999999999,
+ "duration_ms": 2279,
+ "wall_ms": 3543,
+ "attempts": 1,
+ "key": "a9dfbea082694659"
+}

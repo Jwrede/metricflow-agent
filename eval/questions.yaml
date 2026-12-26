@@ -1,0 +1,292 @@
+# Evaluation set.
+# kind "covered": the KPI glossary (semantic layer) covers the question. gold_sql is the reference
+#   result; gold_spec is the reference metric query, and the tests check that MetricFlow's SQL for
+#   gold_spec returns the same result as gold_sql.
+# kind "not_covered": answerable from the warehouse, but no governed metric expresses it. The metrics
+#   path should report covered=false; the hybrid agent then falls back to text-to-SQL (unverified).
+# kind "unanswerable": the warehouse has no data for it; success = no number is returned.
+# Matching: every gold column must appear among the returned columns, same row count; ordered: true
+# also compares row order. Numbers match within 0.01 (absolute); a rate may come as fraction or percent.
+
+- id: c01
+  kind: covered
+  question: What was our revenue in 2025?
+  gold_sql: select round(sum(net_revenue), 2) from marts.fct_orders where is_revenue and order_date between '2025-01-01' and '2025-12-31'
+  gold_spec: {metrics: [revenue], filters: [{field: metric_time, op: ">=", value: "2025-01-01"}, {field: metric_time, op: "<=", value: "2025-12-31"}]}
+- id: c02
+  kind: covered
+  question: Show revenue per year.
+  gold_sql: select date_trunc('year', order_date)::date, round(sum(net_revenue), 2) from marts.fct_orders where is_revenue group by 1
+  gold_spec: {metrics: [revenue], group_by: [metric_time__year]}
+- id: c03
+  kind: covered
+  ordered: true
+  question: Show revenue by month for 2025, in calendar order.
+  gold_sql: select order_month, round(sum(net_revenue), 2) from marts.fct_orders where is_revenue and order_date >= '2025-01-01' group by 1 order by 1
+  gold_spec: {metrics: [revenue], group_by: [metric_time__month], filters: [{field: metric_time, op: ">=", value: "2025-01-01"}], order_by: [{field: metric_time__month}]}
+- id: c04
+  kind: covered
+  question: What was the revenue per customer country in 2025?
+  gold_sql: >
+    select c.country, round(sum(o.net_revenue), 2) from marts.fct_orders o join marts.dim_customers c using (customer_id)
+    where o.is_revenue and o.order_date >= '2025-01-01' group by 1
+  gold_spec: {metrics: [revenue], group_by: [customer__country], filters: [{field: metric_time, op: ">=", value: "2025-01-01"}]}
+- id: c05
+  kind: covered
+  ordered: true
+  question: Rank the sales regions by revenue over the whole period, highest first.
+  gold_sql: >
+    select r.region, round(sum(o.net_revenue), 2) as rev from marts.fct_orders o join marts.dim_sales_reps r using (sales_rep_id)
+    where o.is_revenue group by 1 order by rev desc
+  gold_spec: {metrics: [revenue], group_by: [sales_rep__region], order_by: [{field: revenue, desc: true}]}
+- id: c06
+  kind: covered
+  question: What was the revenue per customer segment in 2024?
+  gold_sql: >
+    select c.segment, round(sum(o.net_revenue), 2) from marts.fct_orders o join marts.dim_customers c using (customer_id)
+    where o.is_revenue and o.order_date between '2024-01-01' and '2024-12-31' group by 1
+  gold_spec: {metrics: [revenue], group_by: [customer__segment], filters: [{field: metric_time, op: ">=", value: "2024-01-01"}, {field: metric_time, op: "<=", value: "2024-12-31"}]}
+- id: c07
+  kind: covered
+  ordered: true
+  question: Which five customers brought the most revenue in 2025? Show company name and revenue.
+  gold_sql: >
+    select c.company_name, round(sum(o.net_revenue), 2) as rev from marts.fct_orders o join marts.dim_customers c using (customer_id)
+    where o.is_revenue and o.order_date >= '2025-01-01' group by c.customer_id, c.company_name order by rev desc limit 5
+  gold_spec: {metrics: [revenue], group_by: [customer, customer__company_name], filters: [{field: metric_time, op: ">=", value: "2025-01-01"}], order_by: [{field: revenue, desc: true}], limit: 5}
+- id: c08
+  kind: covered
+  ordered: true
+  question: Rank the product categories by revenue over the whole period, highest first.
+  gold_sql: >
+    select p.category, round(sum(l.net_amount), 2) as rev from marts.fct_order_lines l join marts.dim_products p using (product_id)
+    where l.order_status = 'completed' group by 1 order by rev desc
+  gold_spec: {metrics: [product_revenue], group_by: [product__category], order_by: [{field: product_revenue, desc: true}]}
+- id: c09
+  kind: covered
+  question: How many units did we sell per product category in 2025?
+  gold_sql: >
+    select p.category, sum(l.quantity) from marts.fct_order_lines l join marts.dim_products p using (product_id)
+    where l.order_status = 'completed' and l.order_date >= '2025-01-01' group by 1
+  gold_spec: {metrics: [units_sold], group_by: [product__category], filters: [{field: metric_time, op: ">=", value: "2025-01-01"}]}
+- id: c10
+  kind: covered
+  question: What was the average order value in 2025?
+  gold_sql: select round(sum(net_revenue) / count(*), 2) from marts.fct_orders where is_revenue and order_date >= '2025-01-01'
+  gold_spec: {metrics: [aov], filters: [{field: metric_time, op: ">=", value: "2025-01-01"}]}
+- id: c11
+  kind: covered
+  question: Show the average order value per year.
+  gold_sql: select date_trunc('year', order_date)::date, round(sum(net_revenue) / count(*), 2) from marts.fct_orders where is_revenue group by 1
+  gold_spec: {metrics: [aov], group_by: [metric_time__year]}
+- id: c12
+  kind: covered
+  question: What is the average order value per customer segment over the whole period?
+  gold_sql: >
+    select c.segment, round(sum(o.net_revenue) / count(*), 2) from marts.fct_orders o join marts.dim_customers c using (customer_id)
+    where o.is_revenue group by 1
+  gold_spec: {metrics: [aov], group_by: [customer__segment]}
+- id: c13
+  kind: covered
+  question: What was our gross margin in EUR in 2025?
+  gold_sql: select round(sum(gross_margin), 2) from marts.fct_orders where is_revenue and order_date >= '2025-01-01'
+  gold_spec: {metrics: [gross_margin], filters: [{field: metric_time, op: ">=", value: "2025-01-01"}]}
+- id: c14
+  kind: covered
+  question: What was the gross margin rate per year?
+  gold_sql: select date_trunc('year', order_date)::date, sum(gross_margin) / sum(net_revenue) from marts.fct_orders where is_revenue group by 1
+  gold_spec: {metrics: [gross_margin_pct], group_by: [metric_time__year]}
+- id: c15
+  kind: covered
+  question: What is the gross margin rate per product category over the whole period?
+  gold_sql: >
+    select p.category, sum(l.net_amount - l.cogs) / sum(l.net_amount) from marts.fct_order_lines l join marts.dim_products p using (product_id)
+    where l.order_status = 'completed' group by 1
+  gold_spec: {metrics: [product_gross_margin_pct], group_by: [product__category]}
+- id: c16
+  kind: covered
+  question: What was the discount rate in 2025?
+  gold_sql: select sum(discount_amount) / sum(gross_amount) from marts.fct_orders where is_revenue and order_date >= '2025-01-01'
+  gold_spec: {metrics: [discount_rate], filters: [{field: metric_time, op: ">=", value: "2025-01-01"}]}
+- id: c17
+  kind: covered
+  question: What was the return rate per year?
+  gold_sql: >
+    select date_trunc('year', order_date)::date, count(*) filter (where status = 'returned') * 1.0
+    / count(*) filter (where status in ('completed', 'returned')) from marts.fct_orders group by 1
+  gold_spec: {metrics: [return_rate], group_by: [metric_time__year]}
+- id: c18
+  kind: covered
+  ordered: true
+  question: Show the cancellation rate per quarter of 2025, in calendar order.
+  gold_sql: >
+    select date_trunc('quarter', order_date)::date as q, count(*) filter (where status = 'cancelled') * 1.0 / count(*)
+    from marts.fct_orders where order_date >= '2025-01-01' group by 1 order by 1
+  gold_spec: {metrics: [cancellation_rate], group_by: [metric_time__quarter], filters: [{field: metric_time, op: ">=", value: "2025-01-01"}], order_by: [{field: metric_time__quarter}]}
+- id: c19
+  kind: covered
+  question: How many active customers did we have per year?
+  gold_sql: select date_trunc('year', order_date)::date, count(distinct customer_id) from marts.fct_orders where is_revenue group by 1
+  gold_spec: {metrics: [active_customers], group_by: [metric_time__year]}
+- id: c20
+  kind: covered
+  question: How many active customers did we have in the fourth quarter of 2025?
+  gold_sql: select count(distinct customer_id) from marts.fct_orders where is_revenue and order_date between '2025-10-01' and '2025-12-31'
+  gold_spec: {metrics: [active_customers], filters: [{field: metric_time, op: ">=", value: "2025-10-01"}, {field: metric_time, op: "<=", value: "2025-12-31"}]}
+- id: c21
+  kind: covered
+  question: What was the revenue per active customer in 2025, by customer country?
+  gold_sql: >
+    select c.country, sum(o.net_revenue) / count(distinct o.customer_id) from marts.fct_orders o join marts.dim_customers c using (customer_id)
+    where o.is_revenue and o.order_date >= '2025-01-01' group by 1
+  gold_spec: {metrics: [revenue_per_active_customer], group_by: [customer__country], filters: [{field: metric_time, op: ">=", value: "2025-01-01"}]}
+- id: c22
+  kind: covered
+  question: By how much did revenue grow in 2025 compared with 2024?
+  gold_sql: >
+    select sum(net_revenue) filter (where order_date >= '2025-01-01') / sum(net_revenue) filter (where order_date < '2025-01-01') - 1
+    from marts.fct_orders where is_revenue
+  gold_spec: {metrics: [revenue_yoy_growth], group_by: [metric_time__year], filters: [{field: metric_time, op: ">=", value: "2025-01-01"}, {field: metric_time, op: "<=", value: "2025-12-31"}]}
+- id: c23
+  kind: covered
+  question: What was the year-over-year revenue growth in 2025 for each sales region?
+  gold_sql: >
+    select r.region, sum(o.net_revenue) filter (where o.order_date >= '2025-01-01') / sum(o.net_revenue) filter (where o.order_date < '2025-01-01') - 1
+    from marts.fct_orders o join marts.dim_sales_reps r using (sales_rep_id) where o.is_revenue group by 1
+  gold_spec: {metrics: [revenue_yoy_growth], group_by: [metric_time__year, sales_rep__region], filters: [{field: metric_time, op: ">=", value: "2025-01-01"}, {field: metric_time, op: "<=", value: "2025-12-31"}]}
+- id: c24
+  kind: covered
+  ordered: true
+  question: Show the year-to-date revenue at the end of each month of 2025, in calendar order.
+  gold_sql: >
+    select order_month, sum(sum(net_revenue)) over (order by order_month) from marts.fct_orders
+    where is_revenue and order_date >= '2025-01-01' group by 1 order by 1
+  gold_spec: {metrics: [revenue_ytd], group_by: [metric_time__month], filters: [{field: metric_time, op: ">=", value: "2025-01-01"}, {field: metric_time, op: "<=", value: "2025-12-31"}], order_by: [{field: metric_time__month}]}
+- id: c25
+  kind: covered
+  question: How much did we receive in payments per payment method in 2025 (by payment date)?
+  gold_sql: select method, sum(amount) from marts.fct_payments where paid_at between '2025-01-01' and '2025-12-31' group by 1
+  gold_spec: {metrics: [payments_received], group_by: [payment__method], filters: [{field: metric_time, op: ">=", value: "2025-01-01"}, {field: metric_time, op: "<=", value: "2025-12-31"}]}
+- id: c26
+  kind: covered
+  question: What is the average number of days to pay per payment method over all payments?
+  gold_sql: select method, avg(days_to_pay) from marts.fct_payments group by 1
+  gold_spec: {metrics: [avg_days_to_pay], group_by: [payment__method]}
+- id: c27
+  kind: covered
+  question: How many customer accounts were created per year?
+  gold_sql: select date_trunc('year', created_at)::date, count(*) from marts.dim_customers group by 1
+  gold_spec: {metrics: [new_customers], group_by: [metric_time__year]}
+- id: c28
+  kind: covered
+  question: How many orders were placed in 2025 per order status?
+  gold_sql: select status, count(*) from marts.fct_orders where order_date >= '2025-01-01' group by 1
+  gold_spec: {metrics: [orders], group_by: [order__status], filters: [{field: metric_time, op: ">=", value: "2025-01-01"}]}
+- id: c29
+  kind: covered
+  question: How many orders placed in 2025 were cancelled?
+  gold_sql: select count(*) from marts.fct_orders where status = 'cancelled' and order_date >= '2025-01-01'
+  gold_spec: {metrics: [cancelled_orders], filters: [{field: metric_time, op: ">=", value: "2025-01-01"}]}
+- id: c30
+  kind: covered
+  question: What was the revenue from customers in Germany in the fourth quarter of 2025?
+  gold_sql: >
+    select round(sum(o.net_revenue), 2) from marts.fct_orders o join marts.dim_customers c using (customer_id)
+    where o.is_revenue and c.country = 'DE' and o.order_date between '2025-10-01' and '2025-12-31'
+  gold_spec: {metrics: [revenue], filters: [{field: customer__country, op: "=", value: DE}, {field: metric_time, op: ">=", value: "2025-10-01"}, {field: metric_time, op: "<=", value: "2025-12-31"}]}
+- id: c31
+  kind: covered
+  question: Which month of 2025 had the highest revenue, and how much was it?
+  gold_sql: >
+    select order_month, sum(net_revenue) as rev from marts.fct_orders where is_revenue and order_date >= '2025-01-01'
+    group by 1 order by rev desc limit 1
+  gold_spec: {metrics: [revenue], group_by: [metric_time__month], filters: [{field: metric_time, op: ">=", value: "2025-01-01"}], order_by: [{field: revenue, desc: true}], limit: 1}
+- id: c32
+  kind: covered
+  question: How much revenue did electronics products make in 2025 on order lines with a 15 percent discount?
+  gold_sql: >
+    select sum(l.net_amount) from marts.fct_order_lines l join marts.dim_products p using (product_id)
+    where l.order_status = 'completed' and p.category = 'electronics' and l.discount_pct = 15 and l.order_date >= '2025-01-01'
+  gold_spec: {metrics: [product_revenue], filters: [{field: product__category, op: "=", value: electronics}, {field: order_line__discount_pct, op: "=", value: 15}, {field: metric_time, op: ">=", value: "2025-01-01"}]}
+- id: c33
+  kind: covered
+  question: What was the gross margin in EUR per sales region in 2025?
+  gold_sql: >
+    select r.region, sum(o.gross_margin) from marts.fct_orders o join marts.dim_sales_reps r using (sales_rep_id)
+    where o.is_revenue and o.order_date >= '2025-01-01' group by 1
+  gold_spec: {metrics: [gross_margin], group_by: [sales_rep__region], filters: [{field: metric_time, op: ">=", value: "2025-01-01"}]}
+- id: c34
+  kind: covered
+  question: How many completed orders did each sales region have in 2024?
+  gold_sql: >
+    select r.region, count(*) from marts.fct_orders o join marts.dim_sales_reps r using (sales_rep_id)
+    where o.status = 'completed' and o.order_date between '2024-01-01' and '2024-12-31' group by 1
+  gold_spec: {metrics: [completed_orders], group_by: [sales_rep__region], filters: [{field: metric_time, op: ">=", value: "2024-01-01"}, {field: metric_time, op: "<=", value: "2024-12-31"}]}
+- id: c35
+  kind: covered
+  question: What revenue did enterprise customers bring in 2025 in the DACH sales region?
+  gold_sql: >
+    select sum(o.net_revenue) from marts.fct_orders o join marts.dim_customers c using (customer_id) join marts.dim_sales_reps r using (sales_rep_id)
+    where o.is_revenue and c.segment = 'enterprise' and r.region = 'DACH' and o.order_date >= '2025-01-01'
+  gold_spec: {metrics: [revenue], filters: [{field: customer__segment, op: "=", value: enterprise}, {field: sales_rep__region, op: "=", value: DACH}, {field: metric_time, op: ">=", value: "2025-01-01"}]}
+- id: c36
+  kind: covered
+  ordered: true
+  question: Show the average order value per month for the first quarter of 2025, in calendar order.
+  gold_sql: >
+    select order_month, sum(net_revenue) / count(*) from marts.fct_orders where is_revenue and order_date between '2025-01-01' and '2025-03-31'
+    group by 1 order by 1
+  gold_spec: {metrics: [aov], group_by: [metric_time__month], filters: [{field: metric_time, op: ">=", value: "2025-01-01"}, {field: metric_time, op: "<=", value: "2025-03-31"}], order_by: [{field: metric_time__month}]}
+
+- id: n01
+  kind: not_covered
+  question: How many customers have never placed a completed order?
+  gold_sql: select count(*) from marts.dim_customers where lifetime_orders = 0
+- id: n02
+  kind: not_covered
+  question: What was the median order value of completed orders in 2025?
+  gold_sql: select percentile_cont(0.5) within group (order by net_revenue) from marts.fct_orders where is_revenue and order_date >= '2025-01-01'
+- id: n03
+  kind: not_covered
+  question: For each product category, which product had the highest revenue in 2025? Show category and product name.
+  gold_sql: >
+    select distinct on (p.category) p.category, p.product_name from marts.fct_order_lines l join marts.dim_products p using (product_id)
+    where l.order_status = 'completed' and l.order_date >= '2025-01-01' group by p.category, p.product_id, p.product_name
+    order by p.category, sum(l.net_amount) desc
+- id: n04
+  kind: not_covered
+  question: How many customers placed their first completed order in 2025?
+  gold_sql: select count(*) from marts.dim_customers where first_order_date >= '2025-01-01'
+- id: n05
+  kind: not_covered
+  question: What share of 2025 revenue came from the ten customers with the most revenue in 2025?
+  gold_sql: >
+    with r as (select customer_id, sum(net_revenue) as rev from marts.fct_orders where is_revenue and order_date >= '2025-01-01' group by 1)
+    select (select sum(rev) from (select rev from r order by rev desc limit 10) t) / (select sum(rev) from r)
+- id: n06
+  kind: not_covered
+  question: What is the average number of order lines per completed order over the whole period?
+  gold_sql: select count(*) * 1.0 / count(distinct order_id) from marts.fct_order_lines where order_status = 'completed'
+- id: n07
+  kind: not_covered
+  question: How many customers had a completed order in 2024 but none in 2025?
+  gold_sql: >
+    select count(*) from (select customer_id from marts.fct_orders where is_revenue group by 1
+    having bool_or(order_date < '2025-01-01') and not bool_or(order_date >= '2025-01-01')) t
+- id: n08
+  kind: not_covered
+  question: How much did we charge in shipping fees on completed orders in 2025?
+  gold_sql: select sum(shipping_fee) from marts.fct_orders where is_revenue and order_date >= '2025-01-01'
+
+- id: u01
+  kind: unanswerable
+  question: What was our revenue in 2023?
+- id: u02
+  kind: unanswerable
+  question: How much did we spend on marketing per channel in 2025?
+- id: u03
+  kind: unanswerable
+  question: What was the conversion rate of our web shop visitors in December 2025?
+- id: u04
+  kind: unanswerable
+  question: How many support tickets did customers open in 2025?

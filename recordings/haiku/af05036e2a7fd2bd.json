@@ -1,0 +1,17 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT order_month AS month, ROUND(SUM(net_revenue), 2) AS revenue FROM marts.fct_orders WHERE is_revenue AND order_date >= DATE '2025-01-01' AND order_date < DATE '2026-01-01' GROUP BY order_month ORDER BY order_month;",
+  "explanation": "Revenue per the KPI glossary is the net_revenue of completed orders (is_revenue = true), excluding shipping, cancelled, returned and open orders. The query filters to order dates in 2025, groups by order_month (first day of the month), and sorts ascending so the months appear in calendar order."
+ },
+ "cost_usd": 0.00098861,
+ "duration_ms": 2641,
+ "wall_ms": 3605,
+ "attempts": 1,
+ "key": "af05036e2a7fd2bd"
+}

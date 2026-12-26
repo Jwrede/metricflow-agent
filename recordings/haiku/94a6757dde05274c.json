@@ -1,0 +1,17 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT EXTRACT(YEAR FROM o.order_date)::int AS order_year, ROUND(SUM(o.net_revenue) / COUNT(*), 2) AS aov_eur FROM marts.fct_orders AS o WHERE o.is_revenue GROUP BY 1 ORDER BY 1",
+  "explanation": "AOV is revenue divided by completed orders, per the glossary. Revenue is the sum of net_revenue over completed orders (is_revenue = true), and completed orders are the count of those same rows. Grouping by the calendar year of order_date gives one row per year. The result is rounded to 2 decimals in EUR. The data covers 2024 and 2025, so two rows are expected."
+ },
+ "cost_usd": 0.0010248100000000001,
+ "duration_ms": 2929,
+ "wall_ms": 3843,
+ "attempts": 1,
+ "key": "94a6757dde05274c"
+}

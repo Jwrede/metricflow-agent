@@ -1,0 +1,17 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "WITH yearly AS (\n  SELECT\n    EXTRACT(YEAR FROM o.order_date)::int AS order_year,\n    SUM(o.net_revenue) AS revenue\n  FROM marts.fct_orders o\n  WHERE o.is_revenue\n    AND o.order_date >= DATE '2024-01-01'\n    AND o.order_date < DATE '2026-01-01'\n  GROUP BY 1\n)\nSELECT\n  y25.revenue AS revenue_2025_eur,\n  y24.revenue AS revenue_2024_eur,\n  (y25.revenue - y24.revenue) AS revenue_growth_eur,\n  (y25.revenue - y24.revenue) / NULLIF(y24.revenue, 0) AS revenue_yoy_growth\nFROM yearly y25\nJOIN yearly y24\n  ON y24.order_year = 2024\nWHERE y25.order_year = 2025;",
+  "explanation": "Revenue is net_revenue of completed orders (is_revenue = true), summed by order year. Growth is (revenue 2025 - revenue 2024) / revenue 2024, returned as a fraction per the revenue_yoy_growth KPI. The query also returns both yearly totals and the absolute EUR difference for context. Shipping fees are excluded because only net_revenue is used."
+ },
+ "cost_usd": 0.0013142100000000001,
+ "duration_ms": 4768,
+ "wall_ms": 5826,
+ "attempts": 1,
+ "key": "0ba55bf299b19c98"
+}

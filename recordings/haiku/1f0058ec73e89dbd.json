@@ -1,0 +1,17 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT SUM(o.shipping_fee) AS shipping_fees_eur FROM marts.fct_orders AS o WHERE o.status = 'completed' AND o.order_date >= DATE '2025-01-01' AND o.order_date < DATE '2026-01-01'",
+  "explanation": "Duplicate call; see the first response."
+ },
+ "cost_usd": 0.00104491,
+ "duration_ms": 3061,
+ "wall_ms": 4023,
+ "attempts": 1,
+ "key": "1f0058ec73e89dbd"
+}

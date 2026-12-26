@@ -1,0 +1,17 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": false,
+  "sql": null,
+  "explanation": "The warehouse does not contain 2023 data. The data covers 2024-01-01 to 2025-12-31, so revenue for 2023 cannot be computed from marts.fct_orders. The earliest available year is 2024, and the 2024 and 2025 revenue figures could be provided instead."
+ },
+ "cost_usd": 0.00016773,
+ "duration_ms": 1605,
+ "wall_ms": 2505,
+ "attempts": 1,
+ "key": "6f1c281ce74d8af5"
+}

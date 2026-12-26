@@ -1,0 +1,17 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": false,
+  "sql": null,
+  "explanation": "The warehouse has no data on support tickets. The available tables (marts.dim_customers, dim_products, dim_sales_reps, fct_order_lines, fct_orders, fct_payments) cover customers, products, sales reps, orders, order lines and payments only, and no KPI in the glossary measures support tickets. The question cannot be answered from this warehouse. If ticket data exists in another system, it would need to be added to the warehouse first."
+ },
+ "cost_usd": 0.00018677,
+ "duration_ms": 1935,
+ "wall_ms": 2901,
+ "attempts": 1,
+ "key": "14d1e3c22936dbf0"
+}

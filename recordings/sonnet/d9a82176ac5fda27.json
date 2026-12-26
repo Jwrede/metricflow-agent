@@ -1,0 +1,17 @@
+{
+ "model": "sonnet",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT r.region, COUNT(*) AS completed_orders\nFROM marts.fct_orders AS o\nJOIN marts.dim_sales_reps AS r ON r.sales_rep_id = o.sales_rep_id\nWHERE o.status = 'completed'\n  AND o.order_date >= DATE '2024-01-01'\n  AND o.order_date < DATE '2025-01-01'\nGROUP BY r.region\nORDER BY r.region",
+  "explanation": "Counts completed orders placed in 2024 (by order date), grouped by the region of the sales rep assigned to each order."
+ },
+ "cost_usd": 0.017528000000000002,
+ "duration_ms": 2479,
+ "wall_ms": 3487,
+ "attempts": 1,
+ "key": "d9a82176ac5fda27"
+}

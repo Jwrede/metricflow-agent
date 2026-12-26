@@ -1,0 +1,17 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT\n  p.category,\n  ROUND(SUM(l.net_amount)::numeric, 2) AS product_revenue_eur,\n  ROUND((SUM(l.net_amount) - SUM(l.cogs))::numeric, 2) AS product_gross_margin_eur,\n  (SUM(l.net_amount) - SUM(l.cogs)) / NULLIF(SUM(l.net_amount), 0) AS product_gross_margin_pct\nFROM marts.fct_order_lines AS l\nJOIN marts.dim_products AS p\n  ON p.product_id = l.product_id\nWHERE l.order_status = 'completed'\nGROUP BY p.category\nORDER BY p.category;",
+  "explanation": "Gross margin rate per product category uses the product-level KPIs (product_gross_margin_pct = product_gross_margin / product_revenue), since the glossary says to use these for margin by product category. product_revenue is the sum of net_amount on completed order lines, and product_cogs is the sum of cogs on the same lines. The query restricts to order_status = 'completed', groups by dim_products.category, and covers the whole period with no date filter. The margin rate is returned as a fraction (0.25 = 25 percent). The overall revenue-based gross_margin_pct is not used here because the question asks for categories, and the glossary directs category-level margin to the product_* measures."
+ },
+ "cost_usd": 0.00132511,
+ "duration_ms": 5366,
+ "wall_ms": 6415,
+ "attempts": 1,
+ "key": "00c22cd9302ab70f"
+}

@@ -1,0 +1,21 @@
+{
+ "model": "sonnet",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "output": {
+  "covered": false,
+  "metrics": [],
+  "group_by": [],
+  "filters": [],
+  "order_by": [],
+  "limit": null,
+  "explanation": "The catalog has no metric for customers without a completed order. active_customers counts only customers with at least one completed order, and new_customers counts accounts by creation date, whether or not they ordered. A query can't filter for customers with zero completed orders.\n\nTo answer this, the semantic layer would need a metric such as \"customers without completed orders\", based on all customer accounts.\n\nAs a possible workaround, you could ask for all-time new_customers and active_customers and subtract the second from the first. That is only valid if every account, including any created before 2024, is counted in new_customers, and every completed order falls within the data range. I haven't run or checked this."
+ },
+ "cost_usd": 0.0065804999999999995,
+ "duration_ms": 4614,
+ "wall_ms": 5529,
+ "attempts": 1,
+ "key": "206209be32d17246"
+}

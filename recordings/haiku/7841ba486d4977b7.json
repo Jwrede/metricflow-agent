@@ -1,0 +1,17 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT EXTRACT(YEAR FROM o.order_date)::int AS fiscal_year, SUM(o.gross_margin)::numeric / NULLIF(SUM(o.net_revenue), 0) AS gross_margin_pct FROM marts.fct_orders o WHERE o.is_revenue GROUP BY 1 ORDER BY 1",
+  "explanation": "Gross margin rate per year is gross_margin / revenue as a fraction, using completed orders only (is_revenue = true). In fct_orders, revenue equals net_revenue for these orders, so the rate is SUM(gross_margin) / SUM(net_revenue) grouped by calendar year of order_date (fiscal year equals calendar year). NULLIF guards against division by zero."
+ },
+ "cost_usd": 0.00044124,
+ "duration_ms": 3866,
+ "wall_ms": 4990,
+ "attempts": 1,
+ "key": "7841ba486d4977b7"
+}

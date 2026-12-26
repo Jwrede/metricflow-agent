@@ -1,0 +1,21 @@
+{
+ "model": "sonnet",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "output": {
+  "covered": false,
+  "metrics": [],
+  "group_by": [],
+  "filters": [],
+  "order_by": [],
+  "limit": null,
+  "explanation": "No metric in the catalog counts customers by the date of their first completed order, and there is no first-order date field to filter on. new_customers counts accounts created, whether or not they ordered, and active_customers counts anyone with a completed order in the period, including repeat buyers, so neither answers this.\n\nWhat's missing is a first completed order date per customer, or a metric such as \"first-time buyers\".\n\nA possible manual calculation is active_customers for 2024–2025 combined minus active_customers for 2024. This gives customers with a completed order in 2025 and none in 2024. It takes two separate queries, and because the data starts on 2024-01-01, \"first\" would only mean first since that date."
+ },
+ "cost_usd": 0.0071508,
+ "duration_ms": 4988,
+ "wall_ms": 5907,
+ "attempts": 1,
+ "key": "37f96149d222facc"
+}

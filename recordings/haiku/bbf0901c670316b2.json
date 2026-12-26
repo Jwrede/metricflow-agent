@@ -1,0 +1,17 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": false,
+  "sql": null,
+  "explanation": "The warehouse has no web shop visitor or session data. The tables (dim_customers, dim_products, dim_sales_reps, fct_order_lines, fct_orders, fct_payments) only cover accounts, orders, order lines, sales reps and payments. Without visitor counts, a conversion rate (orders divided by visitors) cannot be computed. The closest available figures are the number of orders placed in December 2025 and the number of active customers, but these are not visitor-based and would not answer the question."
+ },
+ "cost_usd": 0.00019784,
+ "duration_ms": 1976,
+ "wall_ms": 2826,
+ "attempts": 1,
+ "key": "bbf0901c670316b2"
+}

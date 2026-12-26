@@ -1,0 +1,41 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "covered": true,
+  "metrics": [
+   "gross_margin"
+  ],
+  "group_by": [
+   "sales_rep__region"
+  ],
+  "filters": [
+   {
+    "field": "metric_time",
+    "op": ">=",
+    "value": "2025-01-01"
+   },
+   {
+    "field": "metric_time",
+    "op": "<=",
+    "value": "2025-12-31"
+   }
+  ],
+  "order_by": [
+   {
+    "field": "gross_margin",
+    "desc": true
+   }
+  ],
+  "limit": null,
+  "explanation": "The catalog has gross_margin, defined as net revenue minus COGS in EUR for completed orders. It can be grouped by sales_rep__region. I filtered metric_time to calendar 2025 (2025-01-01 to 2025-12-31) and ordered regions by gross margin, highest first. The gross_margin metric is assumed to support the sales_rep__region group-by because that field is listed alongside the revenue metrics; if the semantic layer rejects it, that is the cause."
+ },
+ "cost_usd": 0.0008512700000000001,
+ "duration_ms": 3430,
+ "wall_ms": 4388,
+ "attempts": 1,
+ "key": "11d4083f63c4e24a"
+}

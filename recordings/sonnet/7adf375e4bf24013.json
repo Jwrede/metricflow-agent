@@ -1,0 +1,17 @@
+{
+ "model": "sonnet",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT revenue_2024,\n       revenue_2025,\n       revenue_2025 - revenue_2024 AS revenue_growth_eur,\n       (revenue_2025 - revenue_2024) / NULLIF(revenue_2024, 0) AS revenue_yoy_growth\nFROM (\n    SELECT SUM(o.net_revenue) FILTER (WHERE o.order_date >= DATE '2024-01-01' AND o.order_date < DATE '2025-01-01') AS revenue_2024,\n           SUM(o.net_revenue) FILTER (WHERE o.order_date >= DATE '2025-01-01' AND o.order_date < DATE '2026-01-01') AS revenue_2025\n    FROM marts.fct_orders AS o\n    WHERE o.is_revenue\n) AS yearly",
+  "explanation": "Revenue is the net revenue of completed orders, after discounts and without shipping, assigned to the year of the order date. The query returns 2024 revenue, 2025 revenue, the growth in EUR and the year-over-year growth as a fraction (0.10 means 10 percent). List prices rose 4 percent on 2025-01-01, so part of any growth reflects price rather than volume."
+ },
+ "cost_usd": 0.019894,
+ "duration_ms": 3727,
+ "wall_ms": 4776,
+ "attempts": 1,
+ "key": "7adf375e4bf24013"
+}

@@ -1,0 +1,17 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "WITH months AS (\n  SELECT generate_series(DATE '2025-01-01', DATE '2025-12-01', INTERVAL '1 month')::date AS month_start\n),\nmonthly AS (\n  SELECT m.month_start,\n         COALESCE(SUM(o.net_revenue) FILTER (WHERE o.is_revenue), 0) AS revenue\n  FROM months m\n  LEFT JOIN marts.fct_orders o\n    ON o.order_month = m.month_start\n  GROUP BY m.month_start\n)\nSELECT month_start AS month,\n       ROUND(SUM(revenue) OVER (ORDER BY month_start ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW), 2) AS revenue_ytd\nFROM monthly\nORDER BY month_start;",
+  "explanation": "Revenue is net_revenue of completed orders (is_revenue = true), grouped by order_month for 2025. A running sum from January through each month gives the year-to-date figure. A generated list of the 12 months of 2025 is left-joined so that a month with no revenue still appears, with its cumulative total carried forward. Results are ordered by month."
+ },
+ "cost_usd": 0.0006544,
+ "duration_ms": 5408,
+ "wall_ms": 6238,
+ "attempts": 1,
+ "key": "026cf07db540e264"
+}

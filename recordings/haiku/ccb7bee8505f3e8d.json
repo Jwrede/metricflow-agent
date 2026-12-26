@@ -1,0 +1,17 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT COUNT(DISTINCT o.customer_id) AS active_customers FROM marts.fct_orders o WHERE o.status = 'completed' AND o.order_date >= DATE '2025-10-01' AND o.order_date < DATE '2026-01-01'",
+  "explanation": "Active customers is the number of distinct customers with at least one completed order in the period. Q4 2025 is 2025-10-01 through 2025-12-31, filtered on order_date from marts.fct_orders with status = 'completed' (equivalent to is_revenue = true). The query counts distinct customer_id values."
+ },
+ "cost_usd": 0.00028583000000000005,
+ "duration_ms": 2317,
+ "wall_ms": 3471,
+ "attempts": 1,
+ "key": "ccb7bee8505f3e8d"
+}

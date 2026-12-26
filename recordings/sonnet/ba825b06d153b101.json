@@ -1,0 +1,17 @@
+{
+ "model": "sonnet",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT COALESCE(SUM(l.net_amount), 0) AS product_revenue\nFROM marts.fct_order_lines AS l\nJOIN marts.dim_products AS p ON p.product_id = l.product_id\nWHERE p.category = 'electronics'\n  AND l.order_status = 'completed'\n  AND l.discount_pct = 15\n  AND l.order_date >= DATE '2025-01-01'\n  AND l.order_date < DATE '2026-01-01'",
+  "explanation": "This returns product revenue in EUR: net revenue after discount, without shipping, for electronics order lines with a 15 percent discount. It counts only completed orders, using order dates in 2025."
+ },
+ "cost_usd": 0.01778,
+ "duration_ms": 2625,
+ "wall_ms": 3635,
+ "attempts": 1,
+ "key": "ba825b06d153b101"
+}

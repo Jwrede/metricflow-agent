@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "metricflow-agent"
+version = "0.1.0"
+description = "LLM analytics agent over governed dbt metrics (MetricFlow semantic layer) on PostgreSQL, measured against text-to-SQL, with a text-to-SQL fallback flagged for review, read-only role, audit log and MCP server"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = ["dbt-metricflow[dbt-postgres]>=0.16", "psycopg[binary]>=3.1", "sqlglot>=25", "pyyaml>=6"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+metricflow-agent = "metricflow_agent.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

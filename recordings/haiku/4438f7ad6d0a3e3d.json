@@ -1,0 +1,17 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT SUM(o.net_revenue) AS revenue_eur\nFROM marts.fct_orders o\nJOIN marts.dim_customers c ON c.customer_id = o.customer_id\nWHERE c.country = 'DE'\n  AND o.is_revenue = true\n  AND o.order_date >= DATE '2025-10-01'\n  AND o.order_date < DATE '2026-01-01'",
+  "explanation": "Revenue is net_revenue of completed orders (is_revenue = true), excluding shipping. Customer country comes from dim_customers.country, so orders are joined to customers and filtered to 'DE'. Q4 2025 is order_date from 2025-10-01 up to but not including 2026-01-01. The query returns one row with the total revenue in EUR."
+ },
+ "cost_usd": 0.00035888,
+ "duration_ms": 2984,
+ "wall_ms": 4003,
+ "attempts": 1,
+ "key": "4438f7ad6d0a3e3d"
+}

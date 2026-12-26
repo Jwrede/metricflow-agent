@@ -1,0 +1,21 @@
+{
+ "model": "sonnet",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "output": {
+  "covered": false,
+  "metrics": [],
+  "group_by": [],
+  "filters": [],
+  "order_by": [],
+  "limit": null,
+  "explanation": "The catalog can't answer this because no metric counts order lines. completed_orders would give the denominator, but the numerator (the number of lines on completed orders) is missing. units_sold adds up quantities rather than counting lines, so it would give units per order, a different figure. Answering this would need a new governed metric, such as order_line_count for lines on completed orders, or a ratio of lines per completed order."
+ },
+ "cost_usd": 0.0132006,
+ "duration_ms": 2904,
+ "wall_ms": 3920,
+ "attempts": 1,
+ "key": "fe7389d9e3ef2bd2"
+}

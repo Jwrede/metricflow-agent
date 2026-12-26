@@ -1,0 +1,21 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "covered": false,
+  "metrics": [],
+  "group_by": [],
+  "filters": [],
+  "order_by": [],
+  "limit": null,
+  "explanation": "The catalog has no metric that counts customers by the date of their first completed order. The closest candidates do not measure that. active_customers counts customers with at least one completed order in a period, but it does not isolate customers whose first completed order falls in 2025, so customers who ordered in earlier years would be counted too. new_customers counts account creation (metric_time = created_at), whether or not the customer ever ordered, so it is not a proxy for first order. Nothing in the catalog exposes a per-customer first-order date to group or filter on. Answering would require a metric such as \"first_completed_order_date\" per customer, or a count of customers whose minimum completed order_date falls in 2025."
+ },
+ "cost_usd": 0.0003041,
+ "duration_ms": 2807,
+ "wall_ms": 3696,
+ "attempts": 1,
+ "key": "214eb77910016dfd"
+}

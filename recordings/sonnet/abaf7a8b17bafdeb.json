@@ -1,0 +1,17 @@
+{
+ "model": "sonnet",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT o.status, COUNT(*) AS orders\nFROM marts.fct_orders AS o\nWHERE o.order_date >= DATE '2025-01-01' AND o.order_date < DATE '2026-01-01'\nGROUP BY o.status\nORDER BY orders DESC",
+  "explanation": "Counts all orders placed in 2025 (by order_date), whatever their status, grouped by status."
+ },
+ "cost_usd": 0.0026826,
+ "duration_ms": 2043,
+ "wall_ms": 2969,
+ "attempts": 1,
+ "key": "abaf7a8b17bafdeb"
+}

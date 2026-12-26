@@ -1,0 +1,21 @@
+{
+ "model": "sonnet",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "output": {
+  "covered": false,
+  "metrics": [],
+  "group_by": [],
+  "filters": [],
+  "order_by": [],
+  "limit": null,
+  "explanation": "I can't answer this from the semantic layer: no metric measures web shop conversion rate. The catalog has no data on web shop visitors, sessions or traffic, and no field that identifies which orders came through the web shop. It covers orders, revenue, margin, payments, products and customer accounts. Order counts or new customers would not be a valid substitute. To answer this, you would need web analytics data (visitors or sessions for December 2025) linked to web shop orders, or the figure from your web analytics tool."
+ },
+ "cost_usd": 0.012842600000000001,
+ "duration_ms": 2789,
+ "wall_ms": 3775,
+ "attempts": 1,
+ "key": "5c812f5a0eff7d1c"
+}

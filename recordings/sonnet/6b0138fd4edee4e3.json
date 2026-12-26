@@ -1,0 +1,17 @@
+{
+ "model": "sonnet",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "output": {
+  "answerable": false,
+  "sql": null,
+  "explanation": "The warehouse has no marketing data. None of the available tables records marketing spend, campaigns or marketing channels; they cover only customers, products, sales reps, orders, order lines and incoming payments. Payment method and sales region are not marketing channels, so they can't be used as a substitute. To answer this, marketing spend by channel and date would need to come from another source, such as finance or accounting records, or be loaded into the warehouse."
+ },
+ "cost_usd": 0.016522,
+ "duration_ms": 2247,
+ "wall_ms": 3427,
+ "attempts": 1,
+ "key": "6b0138fd4edee4e3"
+}

@@ -1,0 +1,34 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "covered": true,
+  "metrics": [
+   "discount_rate"
+  ],
+  "group_by": [],
+  "filters": [
+   {
+    "field": "metric_time",
+    "op": ">=",
+    "value": "2025-01-01"
+   },
+   {
+    "field": "metric_time",
+    "op": "<=",
+    "value": "2025-12-31"
+   }
+  ],
+  "order_by": [],
+  "limit": null,
+  "explanation": "The catalog metric discount_rate (discount granted divided by gross amount before discount, completed orders only, as a fraction) answers this question. It is filtered to metric_time from 2025-01-01 through 2025-12-31 and returns one total value for the year, with no grouping."
+ },
+ "cost_usd": 0.00025156,
+ "duration_ms": 2240,
+ "wall_ms": 3241,
+ "attempts": 1,
+ "key": "2bfc1cce32f174aa"
+}

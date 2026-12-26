@@ -1,0 +1,17 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "WITH yearly AS (\n  SELECT\n    EXTRACT(YEAR FROM o.order_date)::int AS yr,\n    SUM(o.net_revenue)::numeric AS revenue\n  FROM marts.fct_orders AS o\n  WHERE o.is_revenue\n    AND o.order_date >= DATE '2024-01-01'\n    AND o.order_date < DATE '2026-01-01'\n  GROUP BY 1\n)\nSELECT\n  MAX(CASE WHEN yr = 2024 THEN revenue END) AS revenue_2024_eur,\n  MAX(CASE WHEN yr = 2025 THEN revenue END) AS revenue_2025_eur,\n  MAX(CASE WHEN yr = 2025 THEN revenue END) - MAX(CASE WHEN yr = 2024 THEN revenue END) AS revenue_growth_eur,\n  (MAX(CASE WHEN yr = 2025 THEN revenue END) - MAX(CASE WHEN yr = 2024 THEN revenue END))\n    / MAX(CASE WHEN yr = 2024 THEN revenue END) AS revenue_yoy_growth\nFROM yearly;",
+  "explanation": "Revenue is net_revenue of completed orders (is_revenue = true), grouped by calendar year of order_date (fiscal year = calendar year). The query returns 2024 and 2025 revenue in EUR, the absolute growth in EUR, and the growth as a fraction per the revenue_yoy_growth definition: (revenue 2025 - revenue 2024) / revenue 2024. Shipping fees and cancelled, returned and open orders are excluded."
+ },
+ "cost_usd": 0.0008443299999999999,
+ "duration_ms": 6189,
+ "wall_ms": 6973,
+ "attempts": 1,
+ "key": "cf64abb421d86349"
+}

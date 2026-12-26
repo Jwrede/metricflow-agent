@@ -1,0 +1,30 @@
+{
+ "model": "sonnet",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "output": {
+  "covered": true,
+  "metrics": [
+   "aov"
+  ],
+  "group_by": [
+   "customer__segment"
+  ],
+  "filters": [],
+  "order_by": [
+   {
+    "field": "aov",
+    "desc": true
+   }
+  ],
+  "limit": null,
+  "explanation": "Average order value (net revenue divided by completed orders, in EUR) for each customer segment, highest first. No time filter is applied, so it covers the whole data period, 2024-01-01 to 2025-12-31."
+ },
+ "cost_usd": 0.0031509,
+ "duration_ms": 2201,
+ "wall_ms": 3085,
+ "attempts": 1,
+ "key": "13a5d279dbac7bd4"
+}

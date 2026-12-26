@@ -1,0 +1,21 @@
+{
+ "model": "sonnet",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "output": {
+  "covered": false,
+  "metrics": [],
+  "group_by": [],
+  "filters": [],
+  "order_by": [],
+  "limit": null,
+  "explanation": "The catalog has no metric for lapsed or churned customers, meaning those with a completed order in 2024 and none in 2025. active_customers only counts customers who ordered within a period. A single query also can't exclude one year's customers from another's.\n\nIt can be derived from two separate active_customers queries, if you accept a calculation outside the governed metrics:\n1. active_customers with metric_time from 2024-01-01 to 2025-12-31 (customers active in either year).\n2. active_customers with metric_time from 2025-01-01 to 2025-12-31.\n\nThe first result minus the second is the number of customers who ordered in 2024 but not in 2025. I haven't run these queries, so I have no figure. For a governed answer, a lapsed-customers metric would need to be added to the semantic layer."
+ },
+ "cost_usd": 0.016258599999999998,
+ "duration_ms": 5061,
+ "wall_ms": 6061,
+ "attempts": 1,
+ "key": "3f4d6c409476e232"
+}

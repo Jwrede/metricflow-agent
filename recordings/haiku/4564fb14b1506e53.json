@@ -1,0 +1,21 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "covered": false,
+  "metrics": [],
+  "group_by": [],
+  "filters": [],
+  "order_by": [],
+  "limit": null,
+  "explanation": "The semantic layer has no metric for support tickets. The catalog covers orders (orders, completed_orders, cancelled_orders, returned_orders), revenue and margin, customers (active_customers, new_customers), payments, and products (units_sold, product_revenue). None of these counts support tickets opened by customers, and no support-ticket entity or field exists to group or filter on. I did not substitute a different metric such as new_customers or orders. The data would need a support-ticket metric added to the catalog before this question can be answered."
+ },
+ "cost_usd": 0.00023409,
+ "duration_ms": 2219,
+ "wall_ms": 3176,
+ "attempts": 1,
+ "key": "4564fb14b1506e53"
+}

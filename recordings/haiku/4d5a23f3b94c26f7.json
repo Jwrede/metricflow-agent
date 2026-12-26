@@ -1,0 +1,17 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT COUNT(DISTINCT customer_id) AS customers_first_completed_order_2025 FROM marts.dim_customers WHERE first_order_date >= DATE '2025-01-01' AND first_order_date <= DATE '2025-12-31'",
+  "explanation": "marts.dim_customers.first_order_date is the date of each customer's first completed order (null if none). Counting customers whose first_order_date falls in 2025 (2025-01-01 to 2025-12-31) answers the question. Each customer is one row keyed by customer_id, so COUNT(DISTINCT customer_id) gives the number of customers."
+ },
+ "cost_usd": 0.00098471,
+ "duration_ms": 2755,
+ "wall_ms": 3706,
+ "attempts": 1,
+ "key": "4d5a23f3b94c26f7"
+}

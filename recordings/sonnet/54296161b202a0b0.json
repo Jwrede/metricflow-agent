@@ -1,0 +1,17 @@
+{
+ "model": "sonnet",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT COUNT(*)::numeric / NULLIF(COUNT(DISTINCT l.order_id), 0) AS avg_lines_per_completed_order FROM marts.fct_order_lines AS l WHERE l.order_status = 'completed'",
+  "explanation": "Counts all order lines of completed orders and divides by the number of distinct completed orders, over the whole data period (2024-01-01 to 2025-12-31). This assumes every completed order has at least one line."
+ },
+ "cost_usd": 0.016666,
+ "duration_ms": 1970,
+ "wall_ms": 2877,
+ "attempts": 1,
+ "key": "54296161b202a0b0"
+}

@@ -1,0 +1,17 @@
+{
+ "model": "sonnet",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT COUNT(*) AS cancelled_orders\nFROM marts.fct_orders\nWHERE status = 'cancelled'\n  AND order_date >= DATE '2025-01-01'\n  AND order_date < DATE '2026-01-01'",
+  "explanation": "Counts orders with status 'cancelled' whose order date falls in calendar year 2025, following the cancelled_orders KPI."
+ },
+ "cost_usd": 0.016418000000000002,
+ "duration_ms": 1838,
+ "wall_ms": 2802,
+ "attempts": 1,
+ "key": "cfeab27a09552427"
+}

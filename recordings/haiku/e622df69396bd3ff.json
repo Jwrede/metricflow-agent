@@ -1,0 +1,17 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT ROUND(SUM(o.net_revenue) / COUNT(*), 2) AS aov_eur FROM marts.fct_orders AS o WHERE o.is_revenue AND o.order_date >= DATE '2025-01-01' AND o.order_date < DATE '2026-01-01'",
+  "explanation": "AOV is revenue divided by completed orders. Revenue is the sum of net_revenue over completed orders (is_revenue = true), and completed orders are counted with the same filter. The filter restricts order_date to calendar year 2025, which is also the fiscal year. Shipping fees are excluded because net_revenue does not include them. The result is rounded to 2 decimals in EUR. The query was not executed."
+ },
+ "cost_usd": 0.00032373,
+ "duration_ms": 2770,
+ "wall_ms": 3849,
+ "attempts": 1,
+ "key": "e622df69396bd3ff"
+}

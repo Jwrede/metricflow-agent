@@ -1,0 +1,17 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT SUM(l.net_amount) AS product_revenue_eur FROM marts.fct_order_lines l JOIN marts.dim_products p ON p.product_id = l.product_id WHERE p.category = 'electronics' AND l.discount_pct = 15 AND l.order_status = 'completed' AND l.order_date >= DATE '2025-01-01' AND l.order_date < DATE '2026-01-01'",
+  "explanation": "Product revenue is the KPI for revenue by product category or discount level. It is the sum of net_amount on order lines of completed orders. The query restricts to electronics products (dim_products.category), lines with discount_pct = 15, completed orders only (order_status = 'completed'), and order_date in calendar year 2025 (fiscal year equals calendar year). The result is in EUR."
+ },
+ "cost_usd": 0.00038892,
+ "duration_ms": 3131,
+ "wall_ms": 4127,
+ "attempts": 1,
+ "key": "5fdfd4b5da20aa38"
+}

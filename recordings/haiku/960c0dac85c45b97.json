@@ -1,0 +1,17 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT COUNT(*) AS cancelled_orders FROM marts.fct_orders WHERE status = 'cancelled' AND order_date >= DATE '2025-01-01' AND order_date < DATE '2026-01-01';",
+  "explanation": "cancelled_orders is the number of cancelled orders. I counted rows in marts.fct_orders with status = 'cancelled' and order_date within calendar year 2025 (fiscal year equals calendar year). The query was not executed, so the count itself is not yet known."
+ },
+ "cost_usd": 0.00027079000000000003,
+ "duration_ms": 2427,
+ "wall_ms": 3486,
+ "attempts": 1,
+ "key": "960c0dac85c45b97"
+}

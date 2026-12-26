@@ -1,0 +1,17 @@
+{
+ "model": "sonnet",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT EXTRACT(YEAR FROM o.order_date)::int AS order_year,\n       SUM(o.gross_margin) / NULLIF(SUM(o.net_revenue), 0) AS gross_margin_pct\nFROM marts.fct_orders AS o\nWHERE o.is_revenue\nGROUP BY EXTRACT(YEAR FROM o.order_date)\nORDER BY order_year",
+  "explanation": "Gross margin rate per order year, as a fraction (0.25 = 25 percent). It is gross margin (net revenue minus cost of goods sold) divided by net revenue, counting completed orders only."
+ },
+ "cost_usd": 0.017588,
+ "duration_ms": 2522,
+ "wall_ms": 3539,
+ "attempts": 1,
+ "key": "16ecdbf72675def4"
+}

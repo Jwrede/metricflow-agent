@@ -1,0 +1,21 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "covered": false,
+  "metrics": [],
+  "group_by": [],
+  "filters": [],
+  "order_by": [],
+  "limit": null,
+  "explanation": "The catalog can count customers with a completed order in a period (active_customers, filtered to 2024 or 2025), but it cannot express \"active in 2024 AND NOT active in 2025.\" That requires an anti-join or set difference between two periods per customer. No metric or filter combination in the catalog does this, and group-by plus filters cannot exclude customers based on their activity in a different period. I did not substitute a different metric. To answer it, the catalog would need a customer-level retention or churn metric (for example, customers with completed orders in the prior year and none in the current year), or the semantic layer would need to support a customer-level exclusion filter. A possible workaround outside the layer is to pull active_customers grouped by the customer entity for 2024 and for 2025 separately, then compare the two lists."
+ },
+ "cost_usd": 0.0005801500000000001,
+ "duration_ms": 5924,
+ "wall_ms": 6841,
+ "attempts": 1,
+ "key": "ea89c39189aa5993"
+}

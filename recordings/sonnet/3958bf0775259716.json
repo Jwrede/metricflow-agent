@@ -1,0 +1,21 @@
+{
+ "model": "sonnet",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "output": {
+  "covered": false,
+  "metrics": [],
+  "group_by": [],
+  "filters": [],
+  "order_by": [],
+  "limit": null,
+  "explanation": "No metric in the catalog measures shipping fees, so I can't tell you how much was charged on completed orders in 2025. Revenue explicitly excludes shipping. Payments received includes shipping, but it is dated by payment date and covers whole payment amounts, so subtracting revenue from it would not give a reliable shipping total. Answering this would need a governed shipping fee metric at order level, filterable by order status and order date."
+ },
+ "cost_usd": 0.0036014,
+ "duration_ms": 2439,
+ "wall_ms": 3365,
+ "attempts": 1,
+ "key": "3958bf0775259716"
+}

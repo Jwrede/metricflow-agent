@@ -1,0 +1,179 @@
+version: 2
+
+# MetricFlow semantic models over the marts. Only these entities, dimensions and measures are
+# reachable through the governed metrics path. Personal data (contact person, employee names,
+# e-mail addresses) and salaries are not modelled, so no metric query can select them.
+
+semantic_models:
+  - name: orders
+    description: One row per sales order (fct_orders).
+    model: ref('fct_orders')
+    defaults:
+      agg_time_dimension: order_date
+    entities:
+      - name: order
+        type: primary
+        expr: order_id
+      - name: customer
+        type: foreign
+        expr: customer_id
+      - name: sales_rep
+        type: foreign
+        expr: sales_rep_id
+    dimensions:
+      - name: order_date
+        type: time
+        type_params:
+          time_granularity: day
+      - name: status
+        type: categorical
+        description: "Order status: completed, cancelled, returned, open."
+      - name: is_revenue
+        type: categorical
+        description: True for completed orders, the only orders that count as revenue.
+    measures:
+      - name: order_count
+        agg: count
+        expr: order_id
+      - name: net_revenue
+        agg: sum
+      - name: gross_amount
+        agg: sum
+      - name: discount_amount
+        agg: sum
+      - name: cogs
+        agg: sum
+      - name: gross_margin
+        agg: sum
+      - name: shipping_fee
+        agg: sum
+      - name: item_count
+        agg: sum
+      - name: ordering_customers
+        agg: count_distinct
+        expr: customer_id
+
+  - name: order_lines
+    description: One row per order line (fct_order_lines), with the order date and status.
+    model: ref('fct_order_lines')
+    defaults:
+      agg_time_dimension: order_date
+    entities:
+      - name: order_line
+        type: primary
+        expr: order_line_id
+      - name: order
+        type: foreign
+        expr: order_id
+      - name: product
+        type: foreign
+        expr: product_id
+    dimensions:
+      - name: order_date
+        type: time
+        type_params:
+          time_granularity: day
+      - name: order_status
+        type: categorical
+      - name: discount_pct
+        type: categorical
+        description: Line discount in percent (0, 5, 10 or 15).
+    measures:
+      - name: line_net_amount
+        agg: sum
+        expr: net_amount
+      - name: line_cogs
+        agg: sum
+        expr: cogs
+      - name: units
+        agg: sum
+        expr: quantity
+
+  - name: customers
+    description: One row per customer company (dim_customers), without contact person fields.
+    model: ref('dim_customers')
+    defaults:
+      agg_time_dimension: created_at
+    entities:
+      - name: customer
+        type: primary
+        expr: customer_id
+    dimensions:
+      - name: company_name
+        type: categorical
+      - name: country
+        type: categorical
+        description: "ISO 3166 alpha-2 code: DE, AT, CH, NL, BE, FR, PL."
+      - name: segment
+        type: categorical
+        description: "enterprise, mid_market, small_business."
+      - name: created_at
+        type: time
+        type_params:
+          time_granularity: day
+    measures:
+      - name: customer_accounts
+        agg: count
+        expr: customer_id
+
+  - name: products
+    description: One row per product (dim_products).
+    model: ref('dim_products')
+    entities:
+      - name: product
+        type: primary
+        expr: product_id
+    dimensions:
+      - name: product_name
+        type: categorical
+      - name: sku
+        type: categorical
+      - name: category
+        type: categorical
+        description: "paper, furniture, electronics, cleaning, safety."
+      - name: is_active
+        type: categorical
+        description: False for discontinued products.
+
+  - name: sales_reps
+    description: One row per sales representative (dim_sales_reps), region only.
+    model: ref('dim_sales_reps')
+    entities:
+      - name: sales_rep
+        type: primary
+        expr: sales_rep_id
+    dimensions:
+      - name: region
+        type: categorical
+        description: "DACH (DE, AT, CH), Benelux (NL, BE), France (FR), Poland (PL)."
+
+  - name: payments
+    description: One row per incoming payment (fct_payments).
+    model: ref('fct_payments')
+    defaults:
+      agg_time_dimension: paid_at
+    entities:
+      - name: payment
+        type: primary
+        expr: payment_id
+      - name: order
+        type: foreign
+        expr: order_id
+    dimensions:
+      - name: paid_at
+        type: time
+        type_params:
+          time_granularity: day
+      - name: method
+        type: categorical
+        description: "invoice, sepa_debit, card."
+    measures:
+      - name: payment_amount
+        agg: sum
+        expr: amount
+      - name: payment_count
+        agg: count
+        expr: payment_id
+      - name: days_to_pay_sum
+        agg: sum
+        expr: days_to_pay

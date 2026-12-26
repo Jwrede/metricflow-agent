@@ -1,0 +1,17 @@
+{
+ "model": "sonnet",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT SUM(o.discount_amount) / NULLIF(SUM(o.gross_amount), 0) AS discount_rate\nFROM marts.fct_orders AS o\nWHERE o.is_revenue\n  AND o.order_date >= DATE '2025-01-01'\n  AND o.order_date < DATE '2026-01-01'",
+  "explanation": "The 2025 discount rate is the discount granted divided by the gross amount before discounts, counting only completed orders dated in 2025. The result is a fraction, so 0.05 means 5 percent."
+ },
+ "cost_usd": 0.0041722,
+ "duration_ms": 2562,
+ "wall_ms": 3556,
+ "attempts": 1,
+ "key": "e29fe860378de32c"
+}

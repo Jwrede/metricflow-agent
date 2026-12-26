@@ -1,0 +1,21 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "covered": false,
+  "metrics": [],
+  "group_by": [],
+  "filters": [],
+  "order_by": [],
+  "limit": null,
+  "explanation": "The catalog has no metric that counts order lines. The closest candidates are completed_orders (which counts orders, not lines) and units_sold (which sums quantity, not lines). Dividing either by completed_orders would measure units per order or something else, not lines per order, so I have not substituted one. To answer this, the catalog needs a line-count metric (for example, a count of order lines on completed orders) to divide by completed_orders over the full 2024-01-01 to 2025-12-31 period."
+ },
+ "cost_usd": 0.00069207,
+ "duration_ms": 2350,
+ "wall_ms": 3436,
+ "attempts": 1,
+ "key": "0e72e0e5a38812f6"
+}

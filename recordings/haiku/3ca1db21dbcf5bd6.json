@@ -1,0 +1,17 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT EXTRACT(YEAR FROM order_date)::int AS order_year, COUNT(*) FILTER (WHERE status = 'returned')::numeric / NULLIF(COUNT(*) FILTER (WHERE status IN ('completed', 'returned')), 0) AS return_rate FROM marts.fct_orders GROUP BY 1 ORDER BY 1",
+  "explanation": "Return rate per year follows the KPI definition: returned orders divided by (completed orders + returned orders), as a fraction. Cancelled and open orders are excluded from the denominator. Orders are grouped by the calendar year of order_date, which matches the fiscal year. The NULLIF guards against division by zero in a year with no completed or returned orders."
+ },
+ "cost_usd": 0.00109631,
+ "duration_ms": 3246,
+ "wall_ms": 4271,
+ "attempts": 1,
+ "key": "3ca1db21dbcf5bd6"
+}

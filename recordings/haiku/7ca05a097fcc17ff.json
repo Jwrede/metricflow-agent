@@ -1,0 +1,17 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT c.country AS customer_country,\n       SUM(o.net_revenue) AS revenue_eur,\n       COUNT(DISTINCT o.customer_id) AS active_customers,\n       SUM(o.net_revenue)::numeric / NULLIF(COUNT(DISTINCT o.customer_id), 0) AS revenue_per_active_customer\nFROM marts.fct_orders o\nJOIN marts.dim_customers c ON c.customer_id = o.customer_id\nWHERE o.is_revenue\n  AND o.order_date >= DATE '2025-01-01'\n  AND o.order_date < DATE '2026-01-01'\nGROUP BY c.country\nORDER BY c.country;",
+  "explanation": "Revenue is net_revenue of completed orders (is_revenue = true) placed in 2025, joined to dim_customers for country. Active customers are distinct customers with at least one completed order in 2025 within each country. Revenue per active customer = revenue / active_customers, in EUR. Shipping is excluded because net_revenue excludes it."
+ },
+ "cost_usd": 0.0011680100000000001,
+ "duration_ms": 3820,
+ "wall_ms": 4825,
+ "attempts": 1,
+ "key": "7ca05a097fcc17ff"
+}

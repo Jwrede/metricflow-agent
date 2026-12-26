@@ -1,0 +1,17 @@
+{
+ "model": "sonnet",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT COALESCE(SUM(o.net_revenue), 0) AS revenue\nFROM marts.fct_orders AS o\nJOIN marts.dim_customers AS c ON c.customer_id = o.customer_id\nJOIN marts.dim_sales_reps AS r ON r.sales_rep_id = o.sales_rep_id\nWHERE o.is_revenue\n  AND c.segment = 'enterprise'\n  AND r.region = 'DACH'\n  AND o.order_date >= DATE '2025-01-01'\n  AND o.order_date < DATE '2026-01-01'",
+  "explanation": "This returns 2025 net revenue in EUR (completed orders only, after discounts, without shipping) from enterprise customers. \"DACH sales region\" is taken to mean the region of the sales rep responsible for the order, which covers DE, AT and CH customers."
+ },
+ "cost_usd": 0.004843699999999999,
+ "duration_ms": 3054,
+ "wall_ms": 3986,
+ "attempts": 1,
+ "key": "e8a17c36f1ae8c8c"
+}

@@ -1,0 +1,17 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "WITH customer_revenue_2025 AS (\n  SELECT customer_id, SUM(net_revenue) AS revenue\n  FROM marts.fct_orders\n  WHERE is_revenue\n    AND order_date >= DATE '2025-01-01'\n    AND order_date < DATE '2026-01-01'\n  GROUP BY customer_id\n),\ntop_10 AS (\n  SELECT revenue\n  FROM customer_revenue_2025\n  ORDER BY revenue DESC\n  LIMIT 10\n)\nSELECT\n  (SELECT SUM(revenue) FROM top_10) / (SELECT SUM(revenue) FROM customer_revenue_2025) AS top10_revenue_share\n;",
+  "explanation": "Revenue is net_revenue of completed orders (is_revenue = true) with order_date in 2025, grouped by customer_id. The top 10 customers by 2025 revenue are summed and divided by total 2025 revenue, giving a fraction. Ties at the 10th position are broken arbitrarily by LIMIT; if there are ties at that cutoff the share could shift slightly."
+ },
+ "cost_usd": 0.0005234,
+ "duration_ms": 4255,
+ "wall_ms": 5208,
+ "attempts": 1,
+ "key": "a36ddc8b96b540f3"
+}

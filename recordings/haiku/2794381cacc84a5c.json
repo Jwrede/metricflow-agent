@@ -1,0 +1,21 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "covered": false,
+  "metrics": [],
+  "group_by": [],
+  "filters": [],
+  "order_by": [],
+  "limit": null,
+  "explanation": "The catalog has no metric that counts customers who have never placed a completed order. active_customers counts customers with at least one completed order in a period, so it gives the complement. The total number of customer accounts is not measured directly either. new_customers counts accounts by creation date (metric_time = created_at), so summing it over 2024-01-01 to 2025-12-31 only gives accounts created in that window. Accounts created before 2024 would be missing, so the total population is not guaranteed to be complete. Subtracting active_customers from new_customers would be a manual calculation across two metrics, not a governed measure, and it would only be valid if every account was created within the data window. To answer this properly, the semantic layer needs a governed metric for total customer accounts (or customers with zero completed orders, for example a count of customers with no completed orders over all time). Without it, the question cannot be answered reliably."
+ },
+ "cost_usd": 0.00083157,
+ "duration_ms": 8659,
+ "wall_ms": 9516,
+ "attempts": 1,
+ "key": "2794381cacc84a5c"
+}

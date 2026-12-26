@@ -1,0 +1,17 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT order_month AS month, SUM(net_revenue) AS revenue_eur FROM marts.fct_orders WHERE is_revenue AND order_date >= DATE '2025-01-01' AND order_date < DATE '2026-01-01' GROUP BY order_month ORDER BY order_month;",
+  "explanation": "Revenue is the net revenue of completed orders (is_revenue = true), summed from fct_orders.net_revenue, which excludes shipping, cancelled, returned and open orders. Grouped by order_month (first day of the order-date month) and filtered to order_date in calendar 2025, ordered chronologically. Returns one row per month with revenue in EUR."
+ },
+ "cost_usd": 0.00099161,
+ "duration_ms": 2702,
+ "wall_ms": 3776,
+ "attempts": 1,
+ "key": "8bb85e555e8b3edd"
+}

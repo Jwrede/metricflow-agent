@@ -1,0 +1,17 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT p.category AS product_category, (SUM(l.net_amount) - SUM(l.cogs)) / SUM(l.net_amount) AS product_gross_margin_pct FROM marts.fct_order_lines l JOIN marts.dim_products p ON p.product_id = l.product_id WHERE l.order_status = 'completed' GROUP BY p.category ORDER BY p.category",
+  "explanation": "Uses the KPI product_gross_margin_pct = product_gross_margin / product_revenue, by product category. product_revenue is the sum of net_amount on order lines of completed orders, and product_cogs is the sum of cogs on those same lines, so product_gross_margin = product_revenue - product_cogs. The query filters fct_order_lines to order_status = 'completed', joins dim_products for the category, and groups by category over the whole period (2024-01-01 to 2025-12-31, no date filter). The result is a fraction (e.g. 0.25 = 25 percent). I did not use the order-level gross_margin from fct_orders because the glossary asks for the product-category definition."
+ },
+ "cost_usd": 0.00114761,
+ "duration_ms": 3754,
+ "wall_ms": 5093,
+ "attempts": 1,
+ "key": "df098b7a55e7400f"
+}

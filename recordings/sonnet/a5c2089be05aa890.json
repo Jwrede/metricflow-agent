@@ -1,0 +1,21 @@
+{
+ "model": "sonnet",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "output": {
+  "covered": false,
+  "metrics": [],
+  "group_by": [],
+  "filters": [],
+  "order_by": [],
+  "limit": null,
+  "explanation": "I can't answer this from the governed metrics. A web shop conversion rate needs visitor or session data (how many people visited the shop and how many of them ordered), and the catalog has no visits, sessions, traffic or conversion metric. It also lists no field that identifies web shop orders as a sales channel. Order counts, active customers or new customers wouldn't measure conversion, so I haven't substituted them. To get this figure, check your web analytics tool, or ask for visitor and session data to be added to the semantic layer."
+ },
+ "cost_usd": 0.0128926,
+ "duration_ms": 2665,
+ "wall_ms": 3720,
+ "attempts": 1,
+ "key": "a5c2089be05aa890"
+}

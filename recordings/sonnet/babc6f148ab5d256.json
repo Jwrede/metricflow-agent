@@ -1,0 +1,17 @@
+{
+ "model": "sonnet",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT SUM(o.net_revenue) AS revenue\nFROM marts.fct_orders AS o\nWHERE o.is_revenue\n  AND o.order_date >= DATE '2025-01-01'\n  AND o.order_date < DATE '2026-01-01'",
+  "explanation": "Revenue for 2025 in EUR: net revenue (after discounts, without shipping) of completed orders placed between 1 January and 31 December 2025. Cancelled, returned and open orders are excluded."
+ },
+ "cost_usd": 0.0032121,
+ "duration_ms": 2303,
+ "wall_ms": 3357,
+ "attempts": 1,
+ "key": "babc6f148ab5d256"
+}

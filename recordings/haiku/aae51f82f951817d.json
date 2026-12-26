@@ -1,0 +1,17 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT\n  EXTRACT(YEAR FROM o.order_date)::int AS fiscal_year,\n  SUM(o.gross_margin) / NULLIF(SUM(o.net_revenue), 0) AS gross_margin_pct\nFROM marts.fct_orders o\nWHERE o.is_revenue = true\nGROUP BY EXTRACT(YEAR FROM o.order_date)::int\nORDER BY fiscal_year;",
+  "explanation": "gross_margin_pct is defined as gross_margin / revenue for completed orders. Since revenue is net revenue of completed orders, I used fct_orders filtered on is_revenue = true, summed gross_margin (net revenue minus COGS) and divided by the summed net_revenue per calendar year (fiscal year = calendar year). The result is a fraction (0.25 = 25 percent). NULLIF guards against division by zero."
+ },
+ "cost_usd": 0.00043274,
+ "duration_ms": 3384,
+ "wall_ms": 4311,
+ "attempts": 1,
+ "key": "aae51f82f951817d"
+}

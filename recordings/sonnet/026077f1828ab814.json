@@ -1,0 +1,44 @@
+{
+ "model": "sonnet",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "output": {
+  "covered": true,
+  "metrics": [
+   "revenue"
+  ],
+  "group_by": [],
+  "filters": [
+   {
+    "field": "customer__segment",
+    "op": "=",
+    "value": "enterprise"
+   },
+   {
+    "field": "sales_rep__region",
+    "op": "=",
+    "value": "DACH"
+   },
+   {
+    "field": "metric_time",
+    "op": ">=",
+    "value": "2025-01-01"
+   },
+   {
+    "field": "metric_time",
+    "op": "<=",
+    "value": "2025-12-31"
+   }
+  ],
+  "order_by": [],
+  "limit": null,
+  "explanation": "Net revenue in EUR from completed orders in 2025, for customers in the enterprise segment and sales reps in the DACH region. The region is that of the sales rep, not the customer's country. I corrected the segment value from \"Enterprise\" to \"enterprise\"."
+ },
+ "cost_usd": 0.0145866,
+ "duration_ms": 2995,
+ "wall_ms": 4070,
+ "attempts": 1,
+ "key": "026077f1828ab814"
+}

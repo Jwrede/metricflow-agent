@@ -1,0 +1,17 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT r.region, COUNT(o.order_id) AS completed_orders FROM marts.fct_orders o JOIN marts.dim_sales_reps r ON r.sales_rep_id = o.sales_rep_id WHERE o.is_revenue AND o.order_date >= DATE '2024-01-01' AND o.order_date < DATE '2025-01-01' GROUP BY r.region ORDER BY r.region",
+  "explanation": "Counts completed orders (is_revenue = true, i.e. status = 'completed') placed in 2024, joined to dim_sales_reps via sales_rep_id and grouped by region. completed_orders follows the KPI glossary definition. Region is the sales rep's region, which is how the warehouse assigns orders to regions."
+ },
+ "cost_usd": 0.00102991,
+ "duration_ms": 2827,
+ "wall_ms": 3736,
+ "attempts": 1,
+ "key": "7a86636af5683753"
+}

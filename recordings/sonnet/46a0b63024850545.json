@@ -1,0 +1,17 @@
+{
+ "model": "sonnet",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT SUM(o.shipping_fee) AS shipping_fees_eur\nFROM marts.fct_orders AS o\nWHERE o.status = 'completed'\n  AND o.order_date >= DATE '2025-01-01'\n  AND o.order_date < DATE '2026-01-01'",
+  "explanation": "Total shipping fees in EUR on completed orders placed in 2025 (by order date). Shipping fees are not part of revenue."
+ },
+ "cost_usd": 0.016588,
+ "duration_ms": 2028,
+ "wall_ms": 2996,
+ "attempts": 1,
+ "key": "46a0b63024850545"
+}

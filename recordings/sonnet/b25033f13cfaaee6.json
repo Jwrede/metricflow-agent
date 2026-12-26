@@ -1,0 +1,47 @@
+{
+ "model": "sonnet",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "output": {
+  "covered": true,
+  "metrics": [
+   "product_revenue"
+  ],
+  "group_by": [],
+  "filters": [
+   {
+    "field": "product__category",
+    "op": "=",
+    "value": "Electronics"
+   },
+   {
+    "field": "order_line__discount_pct",
+    "op": "in",
+    "value": [
+     0.15,
+     15
+    ]
+   },
+   {
+    "field": "metric_time",
+    "op": ">=",
+    "value": "2025-01-01"
+   },
+   {
+    "field": "metric_time",
+    "op": "<=",
+    "value": "2025-12-31"
+   }
+  ],
+  "order_by": [],
+  "limit": null,
+  "explanation": "This returns net revenue in EUR from completed order lines for Electronics products with a 15% discount in 2025. The catalog doesn't say whether the discount is stored as 0.15 or 15, so the filter accepts either. It also assumes the category is spelled \"Electronics\". If the result is empty, check these stored values."
+ },
+ "cost_usd": 0.0160646,
+ "duration_ms": 5037,
+ "wall_ms": 6042,
+ "attempts": 1,
+ "key": "b25033f13cfaaee6"
+}

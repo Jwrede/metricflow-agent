@@ -1,0 +1,17 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "WITH customer_revenue_2025 AS (\n  SELECT\n    customer_id,\n    SUM(net_revenue) AS revenue\n  FROM marts.fct_orders\n  WHERE is_revenue\n    AND order_date >= DATE '2025-01-01'\n    AND order_date < DATE '2026-01-01'\n  GROUP BY customer_id\n),\nranked AS (\n  SELECT\n    customer_id,\n    revenue,\n    ROW_NUMBER() OVER (ORDER BY revenue DESC) AS revenue_rank\n  FROM customer_revenue_2025\n)\nSELECT\n  SUM(CASE WHEN revenue_rank <= 10 THEN revenue ELSE 0 END)::numeric / SUM(revenue)::numeric AS top10_customer_revenue_share\nFROM ranked",
+  "explanation": "Computes 2025 revenue per customer from completed orders (is_revenue = true, net_revenue, order_date in 2025), ranks customers by that revenue, and returns the top-10 customers' revenue divided by total 2025 revenue as a fraction. Ranking uses ROW_NUMBER, so ties at the 10th position are broken arbitrarily; this is unlikely to matter for EUR amounts. Shipping fees are excluded because net_revenue excludes them."
+ },
+ "cost_usd": 0.00125611,
+ "duration_ms": 5000,
+ "wall_ms": 6007,
+ "attempts": 1,
+ "key": "eb016fc8a61de048"
+}

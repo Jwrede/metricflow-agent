@@ -1,0 +1,17 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT DATE_TRUNC('quarter', order_date)::date AS quarter_start,\n       COUNT(*) FILTER (WHERE status = 'cancelled')::numeric / COUNT(*) AS cancellation_rate\nFROM marts.fct_orders\nWHERE order_date >= DATE '2025-01-01'\n  AND order_date < DATE '2026-01-01'\nGROUP BY DATE_TRUNC('quarter', order_date)\nORDER BY quarter_start;",
+  "explanation": "Cancellation rate is cancelled orders divided by all orders placed, as a fraction. I grouped marts.fct_orders by calendar quarter of order_date for 2025 and counted cancelled orders (status = 'cancelled') over all orders in each quarter. The results are ordered by quarter start, so Q1 through Q4 appear in calendar order."
+ },
+ "cost_usd": 0.0010753100000000001,
+ "duration_ms": 3275,
+ "wall_ms": 4359,
+ "attempts": 1,
+ "key": "3f0d64fb8bee8267"
+}

@@ -1,0 +1,17 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT r.region,\n       ROUND(SUM(o.gross_margin), 2) AS gross_margin_eur\nFROM marts.fct_orders AS o\nJOIN marts.dim_sales_reps AS r\n  ON r.sales_rep_id = o.sales_rep_id\nWHERE o.is_revenue\n  AND o.order_date >= DATE '2025-01-01'\n  AND o.order_date < DATE '2026-01-01'\nGROUP BY r.region\nORDER BY r.region;",
+  "explanation": "Gross margin (net revenue minus COGS) of completed orders placed in 2025, grouped by the sales rep's region. Uses fct_orders.gross_margin restricted to is_revenue = true (completed orders), joined to dim_sales_reps for the region. Orders without a matching sales rep would be dropped by the inner join; the warehouse's sales_rep_id is assumed to be populated for all orders."
+ },
+ "cost_usd": 0.00116551,
+ "duration_ms": 3874,
+ "wall_ms": 4831,
+ "attempts": 1,
+ "key": "0611a92905785152"
+}

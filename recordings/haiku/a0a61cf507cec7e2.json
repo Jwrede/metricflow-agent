@@ -1,0 +1,21 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "covered": false,
+  "metrics": [],
+  "group_by": [],
+  "filters": [],
+  "order_by": [],
+  "limit": null,
+  "explanation": "The catalog cannot answer this question. active_customers counts distinct customers with a completed order in a single period, so active_customers for 2024 minus active_customers for 2025 gives a net change, not the number of customers who ordered in 2024 and not in 2025. Customers active in both years would be cancelled out, so that difference would be an approximation and is not used here. Grouping by the customer entity would return per-customer rows, but the semantic layer has no way to filter for customers absent from a second period (an anti-join or set difference across years), so that count cannot be produced from the governed metrics. What is missing is a metric or filter that counts customers with completed orders in one period and no completed orders in another."
+ },
+ "cost_usd": 0.00047615,
+ "duration_ms": 4596,
+ "wall_ms": 5614,
+ "attempts": 1,
+ "key": "a0a61cf507cec7e2"
+}

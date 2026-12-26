@@ -1,0 +1,21 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "covered": false,
+  "metrics": [],
+  "group_by": [],
+  "filters": [],
+  "order_by": [],
+  "limit": null,
+  "explanation": "The catalog has no metric that measures shipping fees charged on orders. The closest candidates don't fit: revenue is net revenue after discount and explicitly excludes shipping; payments_received includes shipping but is summed by payment date (paid_at) across payments, not restricted to completed orders, so it cannot isolate the shipping component or filter to completed orders in 2025 by order status; and no shipping-specific field exists in the group-by or filter lists. Answering would require a shipping-fee metric (e.g., a simple sum of shipping amount on completed orders, filterable by order date in 2025) to be added to the semantic layer."
+ },
+ "cost_usd": 0.00072167,
+ "duration_ms": 2649,
+ "wall_ms": 3651,
+ "attempts": 1,
+ "key": "69b2b6b932db3415"
+}

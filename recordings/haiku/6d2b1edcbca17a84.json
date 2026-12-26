@@ -1,0 +1,17 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT COUNT(DISTINCT o24.customer_id) AS customers_completed_2024_only\nFROM marts.fct_orders AS o24\nWHERE o24.is_revenue\n  AND o24.order_date >= DATE '2024-01-01'\n  AND o24.order_date < DATE '2025-01-01'\n  AND NOT EXISTS (\n    SELECT 1\n    FROM marts.fct_orders AS o25\n    WHERE o25.customer_id = o24.customer_id\n      AND o25.is_revenue\n      AND o25.order_date >= DATE '2025-01-01'\n      AND o25.order_date < DATE '2026-01-01'\n  );",
+  "explanation": "Counts distinct customers with at least one completed order (is_revenue = true, i.e. status 'completed') dated in 2024 who have no completed order dated in 2025. The NOT EXISTS anti-join excludes any customer with a 2025 completed order. Uses fct_orders, the source of completed-order status and customer_id. Only the single count is returned."
+ },
+ "cost_usd": 0.00042683,
+ "duration_ms": 3673,
+ "wall_ms": 4689,
+ "attempts": 1,
+ "key": "6d2b1edcbca17a84"
+}

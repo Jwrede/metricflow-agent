@@ -1,0 +1,41 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "covered": true,
+  "metrics": [
+   "aov"
+  ],
+  "group_by": [
+   "customer__segment"
+  ],
+  "filters": [
+   {
+    "field": "metric_time",
+    "op": ">=",
+    "value": "2024-01-01"
+   },
+   {
+    "field": "metric_time",
+    "op": "<=",
+    "value": "2025-12-31"
+   }
+  ],
+  "order_by": [
+   {
+    "field": "aov",
+    "desc": true
+   }
+  ],
+  "limit": null,
+  "explanation": "The catalog has an aov metric (revenue / completed_orders, in EUR). Grouping it by customer__segment gives average order value per customer segment. The metric_time filter covers the full data period, 2024-01-01 to 2025-12-31."
+ },
+ "cost_usd": 0.00031411,
+ "duration_ms": 2775,
+ "wall_ms": 3837,
+ "attempts": 1,
+ "key": "c977592cfda5ec04"
+}

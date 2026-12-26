@@ -1,0 +1,8 @@
+# Versions the committed results were produced with (MetricFlow writes the SQL in results/, sqlglot
+# re-renders the text-to-SQL queries).
+dbt-core==1.12.8
+dbt-postgres==1.11.0
+dbt-adapters==1.25.0
+dbt-metricflow==0.16.0
+metricflow==0.214.0
+sqlglot==30.41.0

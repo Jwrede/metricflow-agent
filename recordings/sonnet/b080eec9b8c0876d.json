@@ -1,0 +1,21 @@
+{
+ "model": "sonnet",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "output": {
+  "covered": false,
+  "metrics": [],
+  "group_by": [],
+  "filters": [],
+  "order_by": [],
+  "limit": null,
+  "explanation": "I can't answer this: the semantic layer has no support ticket data. No metric or field counts tickets or customer service requests. The catalog covers orders, revenue and margin, returns and cancellations, payments, new and active customers, and products. Answering would need a support ticket source, such as a helpdesk system, added to the semantic layer with a ticket count metric that can be filtered by creation date."
+ },
+ "cost_usd": 0.0124546,
+ "duration_ms": 2267,
+ "wall_ms": 3314,
+ "attempts": 1,
+ "key": "b080eec9b8c0876d"
+}

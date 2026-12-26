@@ -1,0 +1,17 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT EXTRACT(YEAR FROM o.order_date)::int AS order_year, ROUND(SUM(o.net_revenue) / COUNT(*), 2) AS aov_eur FROM marts.fct_orders AS o WHERE o.is_revenue GROUP BY 1 ORDER BY 1",
+  "explanation": "AOV per year follows the glossary definition: revenue (net_revenue of completed orders, where is_revenue is true, excluding shipping) divided by the number of completed orders. Orders are grouped by calendar year of order_date, which matches the fiscal year. The result is rounded to 2 decimals in EUR."
+ },
+ "cost_usd": 0.00100781,
+ "duration_ms": 2908,
+ "wall_ms": 3847,
+ "attempts": 1,
+ "key": "ba19bbf5dfb37d92"
+}

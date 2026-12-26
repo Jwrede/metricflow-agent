@@ -1,0 +1,17 @@
+{
+ "model": "haiku",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT c.company_name, SUM(o.net_revenue) AS revenue\nFROM marts.fct_orders o\nJOIN marts.dim_customers c ON c.customer_id = o.customer_id\nWHERE o.is_revenue\n  AND o.order_date >= DATE '2025-01-01'\n  AND o.order_date < DATE '2026-01-01'\nGROUP BY c.customer_id, c.company_name\nORDER BY revenue DESC\nLIMIT 5;",
+  "explanation": "Revenue follows the glossary definition: net_revenue of completed orders (is_revenue = true), with order_date in 2025. Grouping by customer_id keeps accounts with the same company name apart, as the dim_customers description requires. The top 5 are ordered by revenue descending. Shipping fees are excluded because net_revenue does not include them. Revenue is in EUR."
+ },
+ "cost_usd": 0.00044938,
+ "duration_ms": 3469,
+ "wall_ms": 4504,
+ "attempts": 1,
+ "key": "6805348e6f876fe3"
+}
